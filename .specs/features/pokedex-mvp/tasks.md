@@ -172,10 +172,10 @@ T23 -> T24
 **Depends on**: T5
 **Requirement**: CAT-04, CAT-05, I18N-02
 **Done when**:
-- [ ] Total base stats and localized translation fallback (`pt-BR -> en`) are computed in domain VOs
-- [ ] `CatalogEvolutionChain` marks unsynced species nodes `isSynced: false`
-- [ ] Unit tests cover all domain invariants and fallback cases
-- [ ] Quick gate passes
+- [x] Total base stats and localized translation fallback (`pt-BR -> en`) are computed in domain VOs
+- [x] `CatalogEvolutionChain` marks unsynced species nodes `isSynced: false`
+- [x] Unit tests cover all domain invariants and fallback cases
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
