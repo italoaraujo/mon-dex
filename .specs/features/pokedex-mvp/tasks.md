@@ -281,9 +281,9 @@ T23 -> T24
 **Depends on**: T12
 **Requirement**: TEAM-02, TEAM-03
 **Done when**:
-- [ ] Save updates `trainer.teams` and `trainer.team_slots` atomically per aggregate transaction
-- [ ] Unit/repository tests verify loading, saving, and slot ordering round-trip
-- [ ] Quick gate passes
+- [x] Save updates `trainer.teams` and `trainer.team_slots` atomically per aggregate transaction
+- [x] Unit/repository tests verify loading, saving, and slot ordering round-trip
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
