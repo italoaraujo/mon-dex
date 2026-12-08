@@ -261,4 +261,32 @@ test.describe('MonDex Full-Stack Pokedex (e2e)', () => {
 
     expect(pokeApiCalls).toEqual([]);
   });
+
+  test('toggles between light and dark theme and persists across reload', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const themeBtn = page.getByTestId('theme-toggle');
+    await expect(themeBtn).toBeVisible();
+    await expect(themeBtn).toHaveAttribute('aria-pressed', 'false');
+
+    await themeBtn.click();
+    await expect(themeBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveClass(/dark/);
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await expect(page.getByTestId('theme-toggle')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    await page.getByTestId('theme-toggle').click();
+    await expect(page.getByTestId('theme-toggle')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+  });
 });

@@ -7,14 +7,14 @@ export interface PokemonNotFoundViewProps {
 
 export function PokemonNotFoundView({ dictionary }: PokemonNotFoundViewProps) {
   return (
-    <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-      <p className="font-mono text-xs font-bold uppercase tracking-widest text-red-600">
+    <section className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <p className="font-mono text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400">
         404
       </p>
-      <h1 className="mt-2 text-2xl font-extrabold text-slate-900">
+      <h1 className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-slate-100">
         {dictionary.detail.notFoundTitle}
       </h1>
-      <p className="mt-2 text-sm text-slate-600">
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
         {dictionary.detail.notFoundDescription}
       </p>
       <Link

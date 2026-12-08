@@ -46,12 +46,12 @@ export function StatsBars({
   ];
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-900">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
           {dictionary.detail.statsHeading}
         </h2>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
           {dictionary.detail.statLabels.total}: {stats.total}
         </span>
       </div>
@@ -67,11 +67,13 @@ export function StatsBars({
               key={row.key}
               className="grid grid-cols-[110px_44px_1fr] items-center gap-3 text-sm"
             >
-              <dt className="font-semibold text-slate-700">{row.label}</dt>
-              <dd className="text-right font-mono font-bold text-slate-900">
+              <dt className="font-semibold text-slate-700 dark:text-slate-300">
+                {row.label}
+              </dt>
+              <dd className="text-right font-mono font-bold text-slate-900 dark:text-slate-100">
                 {row.value}
               </dd>
-              <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                 <div
                   role="progressbar"
                   aria-label={row.label}

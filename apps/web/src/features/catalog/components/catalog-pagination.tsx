@@ -37,9 +37,9 @@ export function CatalogPagination({
   return (
     <nav
       aria-label="Pagination"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900"
     >
-      <p className="text-sm font-medium text-slate-700">
+      <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
         {formatTemplate(dictionary.catalog.pageIndicator, {
           page,
           totalPages: safeTotalPages,
@@ -51,7 +51,7 @@ export function CatalogPagination({
           type="button"
           disabled={page <= 1}
           onClick={() => navigateTo(page - 1)}
-          className="rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45"
+          className="rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           {dictionary.catalog.previousPage}
         </button>
@@ -60,7 +60,7 @@ export function CatalogPagination({
           type="button"
           disabled={page >= safeTotalPages}
           onClick={() => navigateTo(page + 1)}
-          className="rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45"
+          className="rounded-xl border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           {dictionary.catalog.nextPage}
         </button>

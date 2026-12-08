@@ -29,12 +29,12 @@ export function PokemonCard({
     >
       <Link href={`/pokemon/${pokemon.slug}`} className="group block">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs font-bold text-slate-500">
+          <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
             {formatPokedexNumber(pokemon.id)}
           </span>
         </div>
 
-        <div className="my-3 flex h-36 items-center justify-center rounded-xl bg-white/75 p-2">
+        <div className="my-3 flex h-36 items-center justify-center rounded-xl bg-white/75 p-2 dark:bg-slate-950/60">
           <Image
             unoptimized
             src={imageSrc}
@@ -45,7 +45,7 @@ export function PokemonCard({
           />
         </div>
 
-        <h2 className="text-base font-bold capitalize text-slate-900 group-hover:text-red-600">
+        <h2 className="text-base font-bold capitalize text-slate-900 group-hover:text-red-600 dark:text-slate-100 dark:group-hover:text-red-400">
           {pokemon.name}
         </h2>
 

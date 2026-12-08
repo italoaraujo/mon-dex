@@ -12,6 +12,7 @@ import {
 } from '../../i18n/cookie';
 import type { AppDictionary } from '../../i18n/dictionaries/types';
 import { LanguageSwitcher } from './language-switcher';
+import { ThemeSwitcher } from './theme-switcher';
 
 export interface NavbarProps {
   locale: SupportedLocale;
@@ -66,7 +67,7 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
       <nav
         aria-label={activeDictionary.nav.mainNavAriaLabel}
         className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8"
@@ -74,27 +75,30 @@ export function Navbar({
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-red-600"
+            className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-red-600 dark:text-red-400"
           >
             <span
               aria-hidden="true"
-              className="inline-block h-5 w-5 rounded-full border-2 border-slate-900 bg-gradient-to-b from-red-500 via-red-500 to-white"
+              className="inline-block h-5 w-5 rounded-full border-2 border-slate-900 bg-gradient-to-b from-red-500 via-red-500 to-white dark:border-slate-200"
             />
             <span>{activeDictionary.nav.brand}</span>
           </Link>
 
-          <div className="flex items-center gap-4 text-sm font-medium text-slate-700">
-            <Link href="/" className="transition hover:text-red-600">
+          <div className="flex items-center gap-4 text-sm font-medium text-slate-700 dark:text-slate-200">
+            <Link
+              href="/"
+              className="transition hover:text-red-600 dark:hover:text-red-400"
+            >
               {activeDictionary.nav.catalogLink}
             </Link>
             <Link
               href="/team"
-              className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900"
+              className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <span>{activeDictionary.nav.teamLink}</span>
               <span
                 data-testid="team-slot-badge"
-                className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700"
+                className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700 dark:bg-red-950/70 dark:text-red-300"
               >
                 {slotsLabel}
               </span>
@@ -103,6 +107,8 @@ export function Navbar({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <ThemeSwitcher dictionary={activeDictionary} />
+
           <LanguageSwitcher
             locale={selectedLocale}
             dictionary={activeDictionary}
@@ -111,14 +117,14 @@ export function Navbar({
 
           {effectiveUser ? (
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+              <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                 {effectiveUser.name || effectiveUser.email}
               </span>
               <button
                 type="button"
                 disabled={signingOut}
                 onClick={handleSignOut}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
+                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 {activeDictionary.nav.signOut}
               </button>
@@ -127,7 +133,7 @@ export function Navbar({
             <div className="flex items-center gap-2 text-xs font-semibold">
               <Link
                 href="/auth/sign-in"
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-700 transition hover:bg-slate-100"
+                className="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 {activeDictionary.nav.signIn}
               </Link>

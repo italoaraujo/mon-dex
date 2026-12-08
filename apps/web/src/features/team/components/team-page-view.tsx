@@ -28,13 +28,13 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
               {dictionary.team.title}
             </h1>
-            <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">
+            <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700 dark:bg-red-950/70 dark:text-red-300">
               {formatTemplate(dictionary.team.slotsCounter, {
                 count: team.slotCount,
               })}
@@ -43,8 +43,8 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
               data-testid="team-status-badge"
               className={`rounded-full border px-3 py-1 text-xs font-semibold ${
                 team.isAuthenticated
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-amber-200 bg-amber-50 text-amber-900'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                  : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200'
               }`}
             >
               {team.isAuthenticated
@@ -52,13 +52,15 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
                 : dictionary.team.savedLocallyBadge}
             </span>
           </div>
-          <p className="text-sm text-slate-600">{dictionary.team.subtitle}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {dictionary.team.subtitle}
+          </p>
           {!team.isAuthenticated ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {dictionary.team.guestHint}{' '}
               <Link
                 href="/auth/sign-up"
-                className="font-semibold text-red-600 underline hover:text-red-700"
+                className="font-semibold text-red-600 underline hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
               >
                 {dictionary.team.guestSignInCta}
               </Link>
@@ -127,17 +129,17 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
               <li
                 key={`empty-slot-${slotPosition}`}
                 data-testid={`team-slot-${slotPosition}`}
-                className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-100/60 p-6 text-center"
+                className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-100/60 p-6 text-center dark:border-slate-700 dark:bg-slate-900/50"
               >
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   {slotHeading}
                 </span>
-                <p className="mt-2 text-sm font-semibold text-slate-600">
+                <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
                   {dictionary.team.emptySlotTitle}
                 </p>
                 <Link
                   href="/"
-                  className="mt-4 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-red-300 hover:text-red-700"
+                  className="mt-4 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-red-300 hover:text-red-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-red-500 dark:hover:text-red-300"
                 >
                   {dictionary.team.emptySlotCta}
                 </Link>
@@ -156,7 +158,7 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
               className={`flex min-h-[240px] flex-col justify-between rounded-2xl border bg-gradient-to-b p-5 shadow-sm ${primaryTheme.cardBorder} ${primaryTheme.cardBg}`}
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
                   <span>{slotHeading}</span>
                   <span className="font-mono">
                     {formatPokedexNumber(slot.pokemonId)}
@@ -167,7 +169,7 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
                   href={`/pokemon/${slot.pokemon.slug}`}
                   className="group mt-3 flex flex-col items-center text-center"
                 >
-                  <div className="flex h-28 w-28 items-center justify-center rounded-xl bg-white/80 p-2">
+                  <div className="flex h-28 w-28 items-center justify-center rounded-xl bg-white/80 p-2 dark:bg-slate-950/60">
                     {imageSrc ? (
                       <Image
                         unoptimized
@@ -184,7 +186,7 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
                     )}
                   </div>
 
-                  <h2 className="mt-2.5 text-base font-bold capitalize text-slate-900 group-hover:text-red-600">
+                  <h2 className="mt-2.5 text-base font-bold capitalize text-slate-900 group-hover:text-red-600 dark:text-slate-100 dark:group-hover:text-red-400">
                     {slot.pokemon.name}
                   </h2>
 
@@ -201,14 +203,14 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
                 </Link>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3 dark:border-slate-700/70">
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     aria-label={`${dictionary.team.movePrevious} ${slot.pokemon.name}`}
                     disabled={index === 0 || team.isPending}
                     onClick={() => void team.moveSlot(index, index - 1)}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                   >
                     {dictionary.team.movePrevious}
                   </button>
@@ -217,7 +219,7 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
                     aria-label={`${dictionary.team.moveNext} ${slot.pokemon.name}`}
                     disabled={index >= team.slots.length - 1 || team.isPending}
                     onClick={() => void team.moveSlot(index, index + 1)}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                   >
                     {dictionary.team.moveNext}
                   </button>
@@ -228,7 +230,7 @@ export function TeamPageView({ dictionary }: TeamPageViewProps) {
                   aria-label={`${dictionary.team.removeFromTeam} ${slot.pokemon.name}`}
                   disabled={team.isPending}
                   onClick={() => void team.removePokemon(slot.pokemonId)}
-                  className="rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-40"
+                  className="rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-40 dark:border-red-900/70 dark:bg-slate-800 dark:text-red-300 dark:hover:bg-red-950/50"
                 >
                   {dictionary.team.removeFromTeam}
                 </button>

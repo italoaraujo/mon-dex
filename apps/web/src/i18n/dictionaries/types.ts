@@ -13,6 +13,10 @@ export interface AppDictionary {
     languageLabel: string;
     ptBrButton: string;
     enButton: string;
+    themeToggleToDark: string;
+    themeToggleToLight: string;
+    themeDarkLabel: string;
+    themeLightLabel: string;
     signIn: string;
     signUp: string;
     signOut: string;

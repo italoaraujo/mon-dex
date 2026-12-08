@@ -48,20 +48,20 @@ export function CatalogView({
       />
 
       {loadError || !catalog ? (
-        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
-          <h2 className="text-lg font-bold text-amber-900">
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center dark:border-amber-800/70 dark:bg-amber-950/40">
+          <h2 className="text-lg font-bold text-amber-900 dark:text-amber-200">
             {dictionary.catalog.errorTitle}
           </h2>
-          <p className="mt-2 text-sm text-amber-800">
+          <p className="mt-2 text-sm text-amber-800 dark:text-amber-300">
             {dictionary.catalog.errorDescription}
           </p>
         </section>
       ) : catalog.items.length === 0 ? (
-        <section className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
-          <h2 className="text-lg font-bold text-slate-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
             {dictionary.catalog.emptyTitle}
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             {dictionary.catalog.emptyDescription}
           </p>
           <Link
@@ -73,7 +73,7 @@ export function CatalogView({
         </section>
       ) : (
         <div className="space-y-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {formatTemplate(dictionary.catalog.resultsSummary, {
               shown: catalog.items.length,
               total: catalog.totalItems,

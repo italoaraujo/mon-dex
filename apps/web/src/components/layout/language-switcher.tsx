@@ -44,7 +44,7 @@ export function LanguageSwitcher({
     <div
       role="group"
       aria-label={dictionary.nav.languageLabel}
-      className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold"
+      className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800"
     >
       <button
         type="button"
@@ -53,8 +53,8 @@ export function LanguageSwitcher({
         onClick={() => handleSwitch('pt-BR')}
         className={`rounded-md px-2.5 py-1 transition ${
           activeLocale === 'pt-BR'
-            ? 'bg-white text-slate-900 shadow-sm'
-            : 'text-slate-600 hover:text-slate-900'
+            ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+            : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
         }`}
       >
         {dictionary.nav.ptBrButton}
@@ -66,8 +66,8 @@ export function LanguageSwitcher({
         onClick={() => handleSwitch('en')}
         className={`rounded-md px-2.5 py-1 transition ${
           activeLocale === 'en'
-            ? 'bg-white text-slate-900 shadow-sm'
-            : 'text-slate-600 hover:text-slate-900'
+            ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+            : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
         }`}
       >
         {dictionary.nav.enButton}
