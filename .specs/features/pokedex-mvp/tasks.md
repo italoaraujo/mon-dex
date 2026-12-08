@@ -295,10 +295,10 @@ T23 -> T24
 **Depends on**: T13
 **Requirement**: TEAM-02, TEAM-03, AUTH-02
 **Done when**:
-- [ ] Unknown `pokemonId` fails with `CatalogPokemonNotFoundError` (HTTP 404)
-- [ ] Team responses return hydrated Pokémon summaries in requested locale
-- [ ] Unit tests cover add, remove, reorder, merge, and unknown ID rejection
-- [ ] Quick gate passes
+- [x] Unknown `pokemonId` fails with `CatalogPokemonNotFoundError` (HTTP 404)
+- [x] Team responses return hydrated Pokémon summaries in requested locale
+- [x] Unit tests cover add, remove, reorder, merge, and unknown ID rejection
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
