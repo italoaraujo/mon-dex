@@ -158,10 +158,10 @@ T6 -> T7 -> T8
 **Depends on**: T5
 **Requirement**: UI-01, UI-02
 **Done when**:
-- [ ] `DexProgressBanner` renders cyan-to-red gradient border and dual progress bar
-- [ ] `CatalogFilters` renders search bar, Mic, `SCAN`, horizontal scrollable type pills, and `Shiny` pill
-- [ ] `catalog-view.spec.tsx` verifies search, type filter, `SCAN`/mic modal, and `Shiny` toggle
-- [ ] Quick gate passes: `npx nx test web -- --verbose`
+- [x] `DexProgressBanner` renders cyan-to-red gradient border and dual progress bar
+- [x] `CatalogFilters` renders search bar, Mic, `SCAN`, horizontal scrollable type pills, and `Shiny` pill
+- [x] `catalog-view.spec.tsx` verifies search, type filter, `SCAN`/mic modal, and `Shiny` toggle
+- [x] Quick gate passes: `npx nx test web -- --verbose`
 
 **Tests**: unit
 **Gate**: quick
