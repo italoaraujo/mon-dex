@@ -2,6 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MONDEX_LOCALE_COOKIE } from '@mon-dex/shared';
 import { ptBrDictionary } from '../../i18n/dictionaries/pt-BR';
+import { BottomNav } from './bottom-nav';
 import { Navbar } from './navbar';
 
 const mockRefresh = jest.fn();
@@ -12,6 +13,7 @@ jest.mock('next/navigation', () => ({
     refresh: mockRefresh,
     push: mockPush,
   }),
+  usePathname: () => '/',
 }));
 
 describe('Navbar & LanguageSwitcher', () => {
@@ -100,5 +102,21 @@ describe('Navbar & LanguageSwitcher', () => {
     expect(themeBtn.getAttribute('aria-pressed')).toBe('true');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(window.localStorage.getItem('mondex.theme.v1')).toBe('dark');
+  });
+
+  it('renders BottomNav with 5 items and opens ComingSoonModal when Scanner is clicked', () => {
+    render(<BottomNav dictionary={ptBrDictionary} />);
+
+    expect(screen.getByRole('link', { name: 'Início' }).getAttribute('href')).toBe('/');
+    expect(screen.getByRole('link', { name: 'MonDex' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('link', { name: 'Times' }).getAttribute('href')).toBe('/team');
+    expect(screen.getByRole('link', { name: 'Perfil' }).getAttribute('href')).toBe('/auth/sign-in');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Scanner' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect(screen.getByText(/Em breve/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

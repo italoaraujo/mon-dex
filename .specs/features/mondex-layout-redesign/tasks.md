@@ -124,10 +124,10 @@ T6 -> T7 -> T8
 **Depends on**: T3
 **Requirement**: UI-01
 **Done when**:
-- [ ] `BottomNav` renders all 5 items and highlights active route (`MonDex` on `/`, `Teams` on `/team`)
-- [ ] Clicking `Scanner` opens `ComingSoonModal`
-- [ ] Unit tests in `navbar.spec.tsx` verify `BottomNav` and `ComingSoonModal`
-- [ ] Quick gate passes: `npx nx test web -- --verbose`
+- [x] `BottomNav` renders all 5 items and highlights active route (`MonDex` on `/`, `Teams` on `/team`)
+- [x] Clicking `Scanner` opens `ComingSoonModal`
+- [x] Unit tests in `navbar.spec.tsx` verify `BottomNav` and `ComingSoonModal`
+- [x] Quick gate passes: `npx nx test web -- --verbose`
 
 **Tests**: unit
 **Gate**: quick
