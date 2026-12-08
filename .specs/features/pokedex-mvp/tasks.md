@@ -250,10 +250,10 @@ T23 -> T24
 **Depends on**: T10
 **Requirement**: AUTH-01
 **Done when**:
-- [ ] Sign-up, sign-in, session lookup, and sign-out persist rows in `identity.*` tables
-- [ ] Cookie `secure` flag respects environment flag so local HTTP E2E succeeds safely
-- [ ] API E2E tests cover sign-up, sign-in, invalid credentials 401, and sign-out
-- [ ] Full gate passes
+- [x] Sign-up, sign-in, session lookup, and sign-out persist rows in `identity.*` tables
+- [x] Cookie `secure` flag respects environment flag so local HTTP E2E succeeds safely
+- [x] API E2E tests cover sign-up, sign-in, invalid credentials 401, and sign-out
+- [x] Full gate passes
 
 **Tests**: e2e
 **Gate**: full

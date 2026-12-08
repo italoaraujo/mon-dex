@@ -6,13 +6,17 @@ export default {
   setupFiles: ['<rootDir>/src/support/test-setup.ts'],
   testEnvironment: 'node',
   transform: {
-    '^.+\\.[tj]s$': [
+    '^.+\\.ts$': [
       'ts-jest',
       {
         tsconfig: '<rootDir>/tsconfig.spec.json',
       },
     ],
+    '^.+\\.(js|mjs)$': '<rootDir>/../../tools/jest/mjs-cjs-transformer.cjs',
   },
-  moduleFileExtensions: ['ts', 'js', 'html'],
+  transformIgnorePatterns: [
+    '/node_modules/(?!(.*\\.mjs$|better-auth|@better-auth|@better-fetch|better-call|jose|nanostores|@noble|defu|kysely))',
+  ],
+  moduleFileExtensions: ['ts', 'js', 'mjs', 'html'],
   coverageDirectory: '../../coverage/api-e2e',
 };
