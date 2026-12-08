@@ -310,11 +310,11 @@ T23 -> T24
 **Depends on**: T14
 **Requirement**: TEAM-02, TEAM-03, AUTH-01, AUTH-02
 **Done when**:
-- [ ] Unauthenticated requests to `/api/v1/trainer/team*` return HTTP 401
-- [ ] 7th member returns HTTP 422 (`TEAM_FULL`) and duplicate returns HTTP 409 (`TEAM_DUPLICATE_POKEMON`)
-- [ ] Guest merge endpoint merges free slots and enforces user isolation
-- [ ] API E2E tests verify full authenticated team lifecycle and error codes
-- [ ] Full gate passes
+- [x] Unauthenticated requests to `/api/v1/trainer/team*` return HTTP 401
+- [x] 7th member returns HTTP 422 (`TEAM_FULL`) and duplicate returns HTTP 409 (`TEAM_DUPLICATE_POKEMON`)
+- [x] Guest merge endpoint merges free slots and enforces user isolation
+- [x] API E2E tests verify full authenticated team lifecycle and error codes
+- [x] Full gate passes
 
 **Tests**: e2e
 **Gate**: full

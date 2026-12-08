@@ -1,4 +1,4 @@
-import { HttpStatus, Module, OnModuleInit } from '@nestjs/common';
+import { Global, HttpStatus, Module, OnModuleInit } from '@nestjs/common';
 import { CATALOG_POKEMON_READER } from '@mon-dex/shared';
 import { HttpExceptionFilter } from '@mon-dex/shared-infra';
 import { CatalogQueryService } from './application/services/catalog-query.service';
@@ -17,6 +17,7 @@ import { PokeApiHttpAdapter } from './infrastructure/pokeapi/pokeapi-http.adapte
 import { CatalogController } from './presentation/catalog.controller';
 import { SyncApiKeyGuard } from './presentation/guards/sync-api-key.guard';
 
+@Global()
 @Module({
   controllers: [CatalogController],
   providers: [

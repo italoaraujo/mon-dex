@@ -79,7 +79,7 @@ export class CatalogController {
   @Post('catalog/sync')
   @HttpCode(HttpStatus.OK)
   @UseGuards(SyncApiKeyGuard)
-  @Throttle({ default: { limit: 3, ttl: 60_000 } })
+  @Throttle({ default: { limit: 15, ttl: 60_000 } })
   @ApiOperation({ summary: 'Synchronize Pokemon range from PokeAPI to PostgreSQL' })
   @ApiHeader({ name: 'X-Sync-Key', required: true })
   @ApiResponse({ status: 200 })
