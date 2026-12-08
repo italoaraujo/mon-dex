@@ -216,10 +216,10 @@ T23 -> T24
 **Depends on**: T8
 **Requirement**: SYNC-01, SYNC-02, SYNC-03, CAT-01, CAT-04
 **Done when**:
-- [ ] Concurrent sync invocation throws `CatalogSyncInProgressError`
-- [ ] Partial batch failures preserve earlier committed Pokémon and record `catalog.sync_logs`
-- [ ] Unit tests verify concurrency lock, sync logs, and query validation
-- [ ] Quick gate passes
+- [x] Concurrent sync invocation throws `CatalogSyncInProgressError`
+- [x] Partial batch failures preserve earlier committed Pokémon and record `catalog.sync_logs`
+- [x] Unit tests verify concurrency lock, sync logs, and query validation
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
