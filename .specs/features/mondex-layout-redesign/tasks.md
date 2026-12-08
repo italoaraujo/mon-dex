@@ -139,10 +139,10 @@ T6 -> T7 -> T8
 **Depends on**: T4
 **Requirement**: UI-01
 **Done when**:
-- [ ] Header displays glowing Pokéball + `MONDEX`, notification bell popover, and `Trainer / Level 34` pill
-- [ ] `RootLayout` renders dark `#0b0f17` shell and `BottomNav`
-- [ ] `apps/web/src/components/layout/navbar.spec.tsx` passes
-- [ ] Quick gate passes: `npx nx test web -- --verbose`
+- [x] Header displays glowing Pokéball + `MONDEX`, notification bell popover, and `Trainer / Level 34` pill
+- [x] `RootLayout` renders dark `#0b0f17` shell and `BottomNav`
+- [x] `apps/web/src/components/layout/navbar.spec.tsx` passes
+- [x] Quick gate passes: `npx nx test web -- --verbose`
 
 **Tests**: unit
 **Gate**: quick

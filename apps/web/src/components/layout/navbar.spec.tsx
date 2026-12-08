@@ -35,6 +35,10 @@ describe('Navbar & LanguageSwitcher', () => {
       name: 'Navegação principal',
     });
     expect(nav).toBeTruthy();
+    expect(screen.getByText('MONDEX')).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId('trainer-pill'));
+
     expect(screen.getByTestId('team-slot-badge').textContent).toBe('4/6');
     expect(
       screen.getByRole('link', { name: 'Entrar' }).getAttribute('href'),
@@ -46,6 +50,8 @@ describe('Navbar & LanguageSwitcher', () => {
 
   it('switches language via MONDEX_LOCALE cookie and router.refresh without changing URL prefix', () => {
     render(<Navbar locale="pt-BR" dictionary={ptBrDictionary} />);
+
+    fireEvent.click(screen.getByTestId('trainer-pill'));
 
     const ptBtn = screen.getByRole('button', { name: 'PT-BR' });
     const enBtn = screen.getByRole('button', { name: 'EN' });
@@ -63,7 +69,7 @@ describe('Navbar & LanguageSwitcher', () => {
   });
 
   it('displays authenticated trainer identity and triggers sign-out callback', async () => {
-    const onSignOut = jest.fn().mockResolvedValue(undefined);
+    const onSignOut = jest.fn();
     render(
       <Navbar
         locale="pt-BR"
@@ -73,7 +79,9 @@ describe('Navbar & LanguageSwitcher', () => {
       />,
     );
 
-    expect(screen.getByText('Ash Ketchum')).toBeTruthy();
+    expect(screen.getAllByText('Ash Ketchum').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByTestId('trainer-pill'));
     expect(screen.queryByRole('link', { name: 'Entrar' })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Sair' }));
@@ -84,6 +92,8 @@ describe('Navbar & LanguageSwitcher', () => {
 
   it('toggles between light and dark themes and persists preference in localStorage', () => {
     render(<Navbar locale="pt-BR" dictionary={ptBrDictionary} />);
+
+    fireEvent.click(screen.getByTestId('trainer-pill'));
 
     const themeBtn = screen.getByTestId('theme-toggle');
     expect(themeBtn.getAttribute('aria-pressed')).toBe('true');
@@ -104,8 +114,19 @@ describe('Navbar & LanguageSwitcher', () => {
     expect(window.localStorage.getItem('mondex.theme.v1')).toBe('dark');
   });
 
-  it('renders BottomNav with 5 items and opens ComingSoonModal when Scanner is clicked', () => {
-    render(<BottomNav dictionary={ptBrDictionary} />);
+  it('renders MONDEX header, notification popover, trainer pill, and bottom nav with scanner modal', () => {
+    render(
+      <>
+        <Navbar locale="pt-BR" dictionary={ptBrDictionary} slotCount={2} />
+        <BottomNav dictionary={ptBrDictionary} />
+      </>,
+    );
+
+    expect(screen.getByText('MONDEX')).toBeTruthy();
+    expect(screen.getByText('Nível 34')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Notificações' }));
+    expect(screen.getByText('Sem novas notificações')).toBeTruthy();
 
     expect(screen.getByRole('link', { name: 'Início' }).getAttribute('href')).toBe('/');
     expect(screen.getByRole('link', { name: 'MonDex' }).getAttribute('aria-current')).toBe('page');
