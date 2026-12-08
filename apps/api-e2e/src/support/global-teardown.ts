@@ -1,7 +1,8 @@
-/* eslint-disable */
-
-module.exports = async function () {
-  // Put clean up logic here (e.g. stopping services, docker-compose, etc.).
-  // Hint: `globalThis` is shared between setup and teardown.
-  console.log(globalThis.__TEARDOWN_MESSAGE__);
+module.exports = async function globalTeardown(): Promise<void> {
+  const message = (globalThis as Record<string, unknown>)[
+    '__TEARDOWN_MESSAGE__'
+  ];
+  if (typeof message === 'string') {
+    console.log(message);
+  }
 };

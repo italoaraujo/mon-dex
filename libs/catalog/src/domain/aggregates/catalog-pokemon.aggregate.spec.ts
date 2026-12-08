@@ -30,7 +30,7 @@ describe('Catalog Domain Models', () => {
   });
 
   describe('LocalizedTextMap (I18N-02)', () => {
-    it('returns requested locale when available and falls back to en when absent', () => {
+    it('LocalizedTextMap falls back to en when requested locale is absent', () => {
       const textMap = new LocalizedTextMap({
         en: {
           name: 'Pikachu',

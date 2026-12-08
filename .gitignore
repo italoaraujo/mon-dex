@@ -17,3 +17,10 @@ blob-report/
 # Next.js
 .next
 out
+
+# Agent toolkits
+.agent/
+.agents/
+.claude/
+.cursor/
+.windsurf/

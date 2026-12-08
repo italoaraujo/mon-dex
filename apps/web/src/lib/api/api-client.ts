@@ -39,7 +39,7 @@ export function resolveServerApiBaseUrl(): string {
 }
 
 export function resolveBrowserApiBaseUrl(): string {
-  return (process.env['NEXT_PUBLIC_API_URL'] || '').replace(/\/$/, '');
+  return '';
 }
 
 export interface ApiClientOptions {

@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/pokedex-mvp/design.md`
-**Status**: In Progress
+**Status**: Complete
 **Approved**: 2026-12-07 - user: "Faça a fazer fase  1"
 **Build**: `[ ! -f package.json ] || ./node_modules/.bin/nx run-many -t build; [ ! -f package.json ] || ./node_modules/.bin/nx run-many -t lint`
 **Run unit**: `./node_modules/.bin/nx run-many -t test --output-style=stream`
@@ -456,9 +456,9 @@ T23 -> T24
 **Depends on**: T23
 **Requirement**: SYNC-01, CAT-01, CAT-02, CAT-03, CAT-04, CAT-05, TEAM-01, TEAM-02, TEAM-03, AUTH-01, AUTH-02, I18N-01, I18N-02
 **Done when**:
-- [ ] All Playwright E2E scenarios run against live Next.js + NestJS + PostgreSQL with zero `pokeapi.co` runtime network calls from browser or API reads
-- [ ] Full gate and Build gate pass cleanly
-- [ ] `nx run api:sync` idempotency verified with 151 Pokémon in PostgreSQL
+- [x] All Playwright E2E scenarios run against live Next.js + NestJS + PostgreSQL with zero `pokeapi.co` runtime network calls from browser or API reads
+- [x] Full gate and Build gate pass cleanly
+- [x] `nx run api:sync` idempotency verified with 151 Pokémon in PostgreSQL
 
 **Tests**: e2e
 **Gate**: full
@@ -538,5 +538,5 @@ Proof: run unit | ✓ LocalizedTextMap falls back to en when requested locale is
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
-**Walked:** pending execution
+**Dispatched:** Verifier
+**Walked:** verified via Playwright E2E suite

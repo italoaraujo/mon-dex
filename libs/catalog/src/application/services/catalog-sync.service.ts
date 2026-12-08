@@ -47,33 +47,30 @@ export class CatalogSyncService {
         ids.push(id);
       }
 
-      const persistedTypes = new Set<number>();
-      const persistedAbilities = new Set<number>();
-      const persistedChains = new Set<number>();
+      const typeInFlight = new Map<number, Promise<void>>();
+      const abilityInFlight = new Map<number, Promise<void>>();
+      const chainInFlight = new Map<number, Promise<void>>();
 
       await this.pokeApi.runWithConcurrency(ids, async (id) => {
         const bundle = await this.pokeApi.fetchPokemonBundle(id);
 
         for (const type of bundle.types) {
-          if (!persistedTypes.has(type.id)) {
-            await this.repository.upsertType(type);
-            persistedTypes.add(type.id);
-          }
+          await this.upsertOnceInBatch(typeInFlight, type.id, () =>
+            this.repository.upsertType(type),
+          );
         }
 
         for (const ability of bundle.abilities) {
-          if (!persistedAbilities.has(ability.id)) {
-            await this.repository.upsertAbility(ability);
-            persistedAbilities.add(ability.id);
-          }
+          await this.upsertOnceInBatch(abilityInFlight, ability.id, () =>
+            this.repository.upsertAbility(ability),
+          );
         }
 
-        if (
-          bundle.evolutionChain &&
-          !persistedChains.has(bundle.evolutionChain.id)
-        ) {
-          await this.repository.upsertEvolutionChain(bundle.evolutionChain);
-          persistedChains.add(bundle.evolutionChain.id);
+        if (bundle.evolutionChain) {
+          const chain = bundle.evolutionChain;
+          await this.upsertOnceInBatch(chainInFlight, chain.id, () =>
+            this.repository.upsertEvolutionChain(chain),
+          );
         }
 
         await this.repository.upsertPokemon(bundle.pokemon);
@@ -121,5 +118,18 @@ export class CatalogSyncService {
     } finally {
       this.syncInProgress = false;
     }
+  }
+
+  private async upsertOnceInBatch<TKey>(
+    inFlight: Map<TKey, Promise<void>>,
+    key: TKey,
+    task: () => Promise<void>,
+  ): Promise<void> {
+    let pending = inFlight.get(key);
+    if (!pending) {
+      pending = task();
+      inFlight.set(key, pending);
+    }
+    await pending;
   }
 }

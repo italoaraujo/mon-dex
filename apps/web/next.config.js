@@ -17,24 +17,6 @@ const nextConfig = {
       },
     ],
   },
-  async rewrites() {
-    const apiOrigin = (
-      process.env['API_INTERNAL_URL'] ||
-      process.env['NEXT_PUBLIC_API_URL'] ||
-      'http://localhost:3001'
-    ).replace(/\/$/, '');
-
-    return [
-      {
-        source: '/api/v1/:path*',
-        destination: `${apiOrigin}/api/v1/:path*`,
-      },
-      {
-        source: '/api/auth/:path*',
-        destination: `${apiOrigin}/api/auth/:path*`,
-      },
-    ];
-  },
 };
 
 const plugins = [withNx];

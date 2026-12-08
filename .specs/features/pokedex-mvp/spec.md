@@ -8,10 +8,10 @@ Treinadores precisam consultar Pokémon, estatísticas, habilidades e cadeias ev
 
 ## Goals
 
-- [ ] Persistir o catálogo oficial da PokéAPI (1ª Geração inicial: #1–#151) no PostgreSQL local via rotina idempotente, mantendo 100% das consultas de usuário servidas localmente.
-- [ ] Entregar listagem paginada com busca por nome/número, filtro por tipo e página de detalhes com stats e cadeia evolutiva em Next.js App Router e NestJS modular monolith.
-- [ ] Suportar "Meu Time" (até 6 Pokémon únicos em slots 1–6) via `localStorage` para visitantes e via Better Auth + PostgreSQL para contas autenticadas com merge automático pós-login.
-- [ ] Garantir suporte multi-idioma (`pt-BR` padrão e `en`) sem prefixo de idioma nas URLs e com fallback automático para `en`.
+- [x] Persistir o catálogo oficial da PokéAPI (1ª Geração inicial: #1–#151) no PostgreSQL local via rotina idempotente, mantendo 100% das consultas de usuário servidas localmente.
+- [x] Entregar listagem paginada com busca por nome/número, filtro por tipo e página de detalhes com stats e cadeia evolutiva em Next.js App Router e NestJS modular monolith.
+- [x] Suportar "Meu Time" (até 6 Pokémon únicos em slots 1–6) via `localStorage` para visitantes e via Better Auth + PostgreSQL para contas autenticadas com merge automático pós-login.
+- [x] Garantir suporte multi-idioma (`pt-BR` padrão e `en`) sem prefixo de idioma nas URLs e com fallback automático para `en`.
 
 ## Out of Scope
 
@@ -172,7 +172,7 @@ Todas as dimensões de requisitos implícitos e decisões arquiteturais estão f
 
 ## Success Criteria
 
-- [ ] 151 Pokémon da 1ª Geração sincronizados no PostgreSQL local com re-execução idempotente sem duplicatas.
-- [ ] Listagem paginada, busca, filtro por tipo e página de detalhes servidos 100% do PostgreSQL local em `< 150ms` p95 local.
-- [ ] Regras de "Meu Time" (máximo 6 slots, zero duplicatas, compactação de slots e merge visitante -> conta autenticada) provadas por testes unitários, API E2E e Playwright E2E.
-- [ ] Build, lint, verificação de fronteiras Nx e todos os testes E2E Playwright passando sem warnings de segurança ou vazamento de detalhes internos.
+- [x] 151 Pokémon da 1ª Geração sincronizados no PostgreSQL local com re-execução idempotente sem duplicatas.
+- [x] Listagem paginada, busca, filtro por tipo e página de detalhes servidos 100% do PostgreSQL local em `< 150ms` p95 local.
+- [x] Regras de "Meu Time" (máximo 6 slots, zero duplicatas, compactação de slots e merge visitante -> conta autenticada) provadas por testes unitários, API E2E e Playwright E2E.
+- [x] Build, lint, verificação de fronteiras Nx e todos os testes E2E Playwright passando sem warnings de segurança ou vazamento de detalhes internos.
