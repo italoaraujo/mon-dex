@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 4,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "ac_gap::use a fixed sanitized client message in external service domainexceptions and log raw upstream errors server side only",
+      "text": "Use a fixed sanitized client message in external-service DomainExceptions and log raw upstream errors server-side only",
+      "signal": "ac_gap",
+      "scope": "error-handling",
+      "status": "candidate",
+      "features": [
+        "pokedex-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "libs/catalog/src/domain/exceptions/catalog.exceptions.ts:24 (error-handling)"
+      ],
+      "created": "2026-12-08T15:15:02Z",
+      "last_seen": "2026-12-08T15:15:02Z"
+    },
+    {
+      "id": "L-002",
+      "key": "ac_gap::clamp parsed numeric query identifiers to postgresql int4 max 2147483647 before building integer equality filters",
+      "text": "Clamp parsed numeric query identifiers to PostgreSQL INT4 max 2147483647 before building integer equality filters",
+      "signal": "ac_gap",
+      "scope": "prisma",
+      "status": "candidate",
+      "features": [
+        "pokedex-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "libs/catalog/src/infrastructure/persistence/prisma-catalog.repository.ts:199 (prisma)"
+      ],
+      "created": "2026-12-08T15:15:03Z",
+      "last_seen": "2026-12-08T15:15:03Z"
+    },
+    {
+      "id": "L-003",
+      "key": "weak_test::assert http status error codes validation issue paths and every field named in the acceptance criterion at the e2e http layer",
+      "text": "Assert HTTP status, error codes, validation issue paths, and every field named in the acceptance criterion at the E2E HTTP layer",
+      "signal": "weak_test",
+      "scope": "api-e2e",
+      "status": "candidate",
+      "features": [
+        "pokedex-mvp"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C1,C4,C5,C9,C11 (api-e2e)"
+      ],
+      "created": "2026-12-08T15:15:03Z",
+      "last_seen": "2026-12-08T15:15:03Z"
+    }
+  ]
+}
