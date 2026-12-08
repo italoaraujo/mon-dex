@@ -1,0 +1,231 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["catalog", "trainer", "identity"]
+}
+
+// --- SCHEMA: catalog ---
+model CatalogType {
+  id           Int                      @id
+  slug         String                   @unique
+  translations CatalogTypeTranslation[]
+  pokemons     CatalogPokemonType[]
+
+  @@map("types")
+  @@schema("catalog")
+}
+
+model CatalogTypeTranslation {
+  typeId Int
+  locale String
+  name   String
+  type   CatalogType @relation(fields: [typeId], references: [id], onDelete: Cascade)
+
+  @@id([typeId, locale])
+  @@map("type_translations")
+  @@schema("catalog")
+}
+
+model CatalogAbility {
+  id           Int                         @id
+  slug         String                      @unique
+  translations CatalogAbilityTranslation[]
+  pokemons     CatalogPokemonAbility[]
+
+  @@map("abilities")
+  @@schema("catalog")
+}
+
+model CatalogAbilityTranslation {
+  abilityId   Int
+  locale      String
+  name        String
+  description String?
+  ability     CatalogAbility @relation(fields: [abilityId], references: [id], onDelete: Cascade)
+
+  @@id([abilityId, locale])
+  @@map("ability_translations")
+  @@schema("catalog")
+}
+
+model CatalogEvolutionChain {
+  id       Int              @id
+  treeJson Json
+  pokemons CatalogPokemon[]
+
+  @@map("evolution_chains")
+  @@schema("catalog")
+}
+
+model CatalogPokemon {
+  id               Int                         @id
+  slug             String                      @unique
+  heightDecimeters Int
+  weightHectograms Int
+  hp               Int
+  attack           Int
+  defense          Int
+  specialAttack    Int
+  specialDefense   Int
+  speed            Int
+  spriteDefault    String
+  spriteArtwork    String
+  evolutionChainId Int?
+  evolutionChain   CatalogEvolutionChain?      @relation(fields: [evolutionChainId], references: [id])
+  translations     CatalogPokemonTranslation[]
+  types            CatalogPokemonType[]
+  abilities        CatalogPokemonAbility[]
+  updatedAt        DateTime                    @updatedAt
+
+  @@index([slug])
+  @@map("pokemons")
+  @@schema("catalog")
+}
+
+model CatalogPokemonTranslation {
+  pokemonId  Int
+  locale     String
+  name       String
+  genus      String?
+  flavorText String?
+  pokemon    CatalogPokemon @relation(fields: [pokemonId], references: [id], onDelete: Cascade)
+
+  @@id([pokemonId, locale])
+  @@index([locale, name])
+  @@map("pokemon_translations")
+  @@schema("catalog")
+}
+
+model CatalogPokemonType {
+  pokemonId Int
+  typeId    Int
+  slot      Int
+  pokemon   CatalogPokemon @relation(fields: [pokemonId], references: [id], onDelete: Cascade)
+  type      CatalogType    @relation(fields: [typeId], references: [id], onDelete: Cascade)
+
+  @@id([pokemonId, typeId])
+  @@index([typeId])
+  @@map("pokemon_types")
+  @@schema("catalog")
+}
+
+model CatalogPokemonAbility {
+  pokemonId Int
+  abilityId Int
+  isHidden  Boolean        @default(false)
+  slot      Int
+  pokemon   CatalogPokemon @relation(fields: [pokemonId], references: [id], onDelete: Cascade)
+  ability   CatalogAbility @relation(fields: [abilityId], references: [id], onDelete: Cascade)
+
+  @@id([pokemonId, abilityId])
+  @@map("pokemon_abilities")
+  @@schema("catalog")
+}
+
+model CatalogSyncLog {
+  id          String    @id @default(uuid())
+  fromId      Int
+  toId        Int
+  status      String
+  syncedCount Int       @default(0)
+  errorCode   String?
+  startedAt   DateTime  @default(now())
+  finishedAt  DateTime?
+
+  @@map("sync_logs")
+  @@schema("catalog")
+}
+
+// --- SCHEMA: trainer (ID-only references — zero cross-schema foreign keys) ---
+model TrainerTeam {
+  id        String            @id @default(uuid())
+  userId    String            @unique
+  slots     TrainerTeamSlot[]
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@map("teams")
+  @@schema("trainer")
+}
+
+model TrainerTeamSlot {
+  id           String      @id @default(uuid())
+  teamId       String
+  pokemonId    Int
+  slotPosition Int
+  addedAt      DateTime    @default(now())
+  team         TrainerTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, slotPosition])
+  @@unique([teamId, pokemonId])
+  @@map("team_slots")
+  @@schema("trainer")
+}
+
+// --- SCHEMA: identity (Better Auth) ---
+model IdentityUser {
+  id            String            @id
+  name          String
+  email         String            @unique
+  emailVerified Boolean           @default(false)
+  image         String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  sessions      IdentitySession[]
+  accounts      IdentityAccount[]
+
+  @@map("users")
+  @@schema("identity")
+}
+
+model IdentitySession {
+  id        String       @id
+  expiresAt DateTime
+  token     String       @unique
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      IdentityUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+  @@schema("identity")
+}
+
+model IdentityAccount {
+  id                    String       @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  IdentityUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  @@map("accounts")
+  @@schema("identity")
+}
+
+model IdentityVerification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("verifications")
+  @@schema("identity")
+}

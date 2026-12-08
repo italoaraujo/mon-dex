@@ -140,9 +140,9 @@ T23 -> T24
 **Depends on**: T3
 **Requirement**: SYNC-01, TEAM-02, AUTH-01
 **Done when**:
-- [ ] `catalog`, `trainer`, and `identity` models have no cross-schema foreign keys
-- [ ] `npx prisma validate` and initial migration apply cleanly against Docker PostgreSQL
-- [ ] Build gate passes
+- [x] `catalog`, `trainer`, and `identity` models have no cross-schema foreign keys
+- [x] `npx prisma validate` and initial migration apply cleanly against Docker PostgreSQL
+- [x] Build gate passes
 
 **Tests**: none
 **Gate**: build
