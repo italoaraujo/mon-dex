@@ -9,4 +9,9 @@ export class AppController {
   getData() {
     return this.appService.getData();
   }
+
+  @Get('v1/health')
+  getHealth() {
+    return { status: 'ok' };
+  }
 }

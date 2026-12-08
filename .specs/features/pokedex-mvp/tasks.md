@@ -231,10 +231,10 @@ T23 -> T24
 **Depends on**: T9
 **Requirement**: SYNC-01, SYNC-03, CAT-01, CAT-02, CAT-03, CAT-04, CAT-05
 **Done when**:
-- [ ] Invalid/missing `X-Sync-Key` returns HTTP 401 without calling PokéAPI
-- [ ] Invalid query parameters return HTTP 400 Zod validation errors
-- [ ] API E2E tests verify pagination, search, type filter, 404, 401, 409 lock, and 502 upstream failure
-- [ ] Full gate passes
+- [x] Invalid/missing `X-Sync-Key` returns HTTP 401 without calling PokéAPI
+- [x] Invalid query parameters return HTTP 400 Zod validation errors
+- [x] API E2E tests verify pagination, search, type filter, 404, 401, 409 lock, and 502 upstream failure
+- [x] Full gate passes
 
 **Tests**: e2e
 **Gate**: full

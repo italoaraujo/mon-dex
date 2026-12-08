@@ -6,3 +6,6 @@ export * from './infrastructure/pokeapi/pokeapi-http.adapter';
 export * from './infrastructure/persistence/prisma-catalog.repository';
 export * from './application/services/catalog-sync.service';
 export * from './application/services/catalog-query.service';
+export * from './presentation/guards/sync-api-key.guard';
+export * from './presentation/catalog.controller';
+export * from './catalog.module';
