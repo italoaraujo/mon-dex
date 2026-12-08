@@ -373,10 +373,10 @@ T23 -> T24
 **Depends on**: T18
 **Requirement**: CAT-04, CAT-05, I18N-02
 **Done when**:
-- [ ] Clicking synced evolution nodes navigates to `/pokemon/[slug]`; unsynced nodes render non-clickable badge
-- [ ] Non-existent Pokémon renders custom 404 recovery view
-- [ ] Component tests verify stats rendering, evolution node clickability, and fallback text display
-- [ ] Quick gate passes
+- [x] Clicking synced evolution nodes navigates to `/pokemon/[slug]`; unsynced nodes render non-clickable badge
+- [x] Non-existent Pokémon renders custom 404 recovery view
+- [x] Component tests verify stats rendering, evolution node clickability, and fallback text display
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick

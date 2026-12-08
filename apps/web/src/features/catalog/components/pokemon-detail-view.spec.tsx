@@ -1,0 +1,167 @@
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import type { PokemonDetailDto } from '@mon-dex/shared';
+import { enDictionary } from '../../../i18n/dictionaries/en';
+import { ptBrDictionary } from '../../../i18n/dictionaries/pt-BR';
+import { ApiClientError } from '../../../lib/api/api-error';
+import { PokemonDetailView } from './pokemon-detail-view';
+import { PokemonNotFoundView } from './pokemon-not-found';
+
+const mockNotFound = jest.fn(() => {
+  throw new Error('NEXT_NOT_FOUND');
+});
+const mockGetPokemonDetail = jest.fn();
+const mockGetRequestI18n = jest.fn();
+
+jest.mock('next/navigation', () => ({
+  notFound: () => mockNotFound(),
+  useRouter: () => ({ push: jest.fn(), refresh: jest.fn() }),
+  usePathname: () => '/pokemon/pikachu',
+}));
+
+jest.mock('../../../i18n/request', () => ({
+  getRequestI18n: () => mockGetRequestI18n(),
+}));
+
+jest.mock('../../../lib/api/api-client', () => ({
+  serverApiClient: {
+    getPokemonDetail: (...args: unknown[]) => mockGetPokemonDetail(...args),
+  },
+}));
+
+import PokemonDetailPage from '../../../app/pokemon/[idOrSlug]/page';
+
+const PIKACHU_DETAIL: PokemonDetailDto = {
+  id: 25,
+  slug: 'pikachu',
+  name: 'Pikachu',
+  spriteDefault: 'https://raw.githubusercontent.com/pikachu.png',
+  spriteArtwork: 'https://raw.githubusercontent.com/pikachu-art.png',
+  types: [{ slug: 'electric', name: 'Elétrico' }],
+  heightDecimeters: 7,
+  weightHectograms: 69,
+  genus: 'Mouse Pokémon',
+  flavorText: null,
+  stats: {
+    hp: 35,
+    attack: 55,
+    defense: 40,
+    specialAttack: 50,
+    specialDefense: 50,
+    speed: 90,
+    total: 320,
+  },
+  abilities: [
+    {
+      slug: 'static',
+      name: 'Static',
+      description: 'May cause paralysis on contact.',
+      isHidden: false,
+    },
+    {
+      slug: 'lightning-rod',
+      name: 'Lightning Rod',
+      description: null,
+      isHidden: true,
+    },
+  ],
+  evolutionChain: {
+    speciesId: 172,
+    slug: 'pichu',
+    name: 'Pichu',
+    spriteUrl: null,
+    minLevel: null,
+    trigger: null,
+    itemSlug: null,
+    isSynced: false,
+    evolvesTo: [
+      {
+        speciesId: 25,
+        slug: 'pikachu',
+        name: 'Pikachu',
+        spriteUrl: 'https://raw.githubusercontent.com/pikachu.png',
+        minLevel: null,
+        trigger: 'level-up',
+        itemSlug: null,
+        isSynced: true,
+        evolvesTo: [
+          {
+            speciesId: 26,
+            slug: 'raichu',
+            name: 'Raichu',
+            spriteUrl: 'https://raw.githubusercontent.com/raichu.png',
+            minLevel: 16,
+            trigger: 'use-item',
+            itemSlug: 'thunder-stone',
+            isSynced: true,
+            evolvesTo: [],
+          },
+        ],
+      },
+    ],
+  },
+};
+
+describe('PokemonDetailView & EvolutionTree', () => {
+  beforeEach(() => {
+    mockNotFound.mockClear();
+    mockGetPokemonDetail.mockReset();
+    mockGetRequestI18n.mockResolvedValue({
+      locale: 'pt-BR',
+      dictionary: ptBrDictionary,
+    });
+  });
+
+  it('renders 6 base stats, total, measurements, hidden ability badge, and missing flavor fallback', () => {
+    render(
+      <PokemonDetailView pokemon={PIKACHU_DETAIL} dictionary={ptBrDictionary} />,
+    );
+
+    expect(screen.getByText('0.7 m')).toBeTruthy();
+    expect(screen.getByText('6.9 kg')).toBeTruthy();
+    expect(screen.getByText('Total: 320')).toBeTruthy();
+    expect(screen.getAllByRole('progressbar')).toHaveLength(6);
+    expect(screen.getByText('Oculta')).toBeTruthy();
+    expect(
+      screen.getByText('Descrição detalhada indisponível no catálogo atual.'),
+    ).toBeTruthy();
+    expect(
+      screen.getByText('Descrição da habilidade indisponível.'),
+    ).toBeTruthy();
+  });
+
+  it('renders synced evolution nodes as clickable links and unsynced cross-gen nodes as non-clickable badges', () => {
+    render(
+      <PokemonDetailView pokemon={PIKACHU_DETAIL} dictionary={enDictionary} />,
+    );
+
+    const pikachuLink = screen.getByRole('link', { name: /Pikachu/i });
+    const raichuLink = screen.getByRole('link', { name: /Raichu/i });
+    expect(pikachuLink.getAttribute('href')).toBe('/pokemon/pikachu');
+    expect(pikachuLink.getAttribute('aria-current')).toBe('page');
+    expect(raichuLink.getAttribute('href')).toBe('/pokemon/raichu');
+
+    const unsyncedPichu = screen.getByTestId('unsynced-evolution-172');
+    expect(unsyncedPichu.textContent).toContain('Not synced');
+    expect(screen.queryByRole('link', { name: /Pichu/i })).toBeNull();
+  });
+
+  it('renders custom 404 recovery view and triggers notFound() when API returns HTTP 404', async () => {
+    render(<PokemonNotFoundView dictionary={ptBrDictionary} />);
+    expect(screen.getByText('Pokémon não encontrado')).toBeTruthy();
+    expect(
+      screen
+        .getByRole('link', { name: 'Voltar para a Pokédex' })
+        .getAttribute('href'),
+    ).toBe('/');
+
+    mockGetPokemonDetail.mockRejectedValue(
+      new ApiClientError(404, 'CATALOG_POKEMON_NOT_FOUND', 'Not found'),
+    );
+
+    await expect(
+      PokemonDetailPage({ params: Promise.resolve({ idOrSlug: '9999' }) }),
+    ).rejects.toThrow('NEXT_NOT_FOUND');
+    expect(mockNotFound).toHaveBeenCalledTimes(1);
+  });
+});
