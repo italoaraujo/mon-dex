@@ -71,6 +71,10 @@ export const enDictionary: AppDictionary = {
   },
   team: {
     title: 'My Team',
+    subtitle: 'Assemble up to 6 unique Pokémon and arrange your team slots.',
+    guestHint:
+      'You are editing as a guest. Create an account or sign in to sync your team across devices.',
+    guestSignInCta: 'Sync with my account',
     addToTeam: 'Add to team',
     inTeam: 'In My Team',
     teamFull: 'Team full (6/6)',
@@ -78,6 +82,17 @@ export const enDictionary: AppDictionary = {
     savedLocallyBadge: 'Saved locally',
     accountSyncedBadge: 'Account synced',
     slotsCounter: '{count}/6',
+    slotLabel: 'Slot {position}',
+    emptySlotTitle: 'Empty slot',
+    emptySlotCta: 'Browse Pokédex',
+    movePrevious: 'Move earlier',
+    moveNext: 'Move later',
+    mergeSuccessBanner: 'Team merged! {count} Pokémon added to your account.',
+    mergeSkippedNotice: '({duplicates} duplicates, {overflow} overflow skipped)',
+    dismissBanner: 'Dismiss',
+    errorTeamFull: 'Your team has already reached the 6 Pokémon limit.',
+    errorDuplicate: 'This Pokémon is already on your team.',
+    errorGeneric: 'Unable to update your team right now.',
   },
   auth: {
     signInTitle: 'Sign in to MonDex',

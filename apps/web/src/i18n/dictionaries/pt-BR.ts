@@ -72,6 +72,11 @@ export const ptBrDictionary: AppDictionary = {
   },
   team: {
     title: 'Meu Time',
+    subtitle:
+      'Monte seu time com até 6 Pokémon únicos e organize a ordem dos espaços.',
+    guestHint:
+      'Você está editando como visitante. Crie uma conta ou entre para salvar seu time na nuvem.',
+    guestSignInCta: 'Sincronizar com minha conta',
     addToTeam: 'Adicionar ao time',
     inTeam: 'No Meu Time',
     teamFull: 'Time cheio (6/6)',
@@ -79,6 +84,19 @@ export const ptBrDictionary: AppDictionary = {
     savedLocallyBadge: 'Salvo localmente',
     accountSyncedBadge: 'Sincronizado na conta',
     slotsCounter: '{count}/6',
+    slotLabel: 'Espaço {position}',
+    emptySlotTitle: 'Espaço disponível',
+    emptySlotCta: 'Explorar Pokédex',
+    movePrevious: 'Mover antes',
+    moveNext: 'Mover depois',
+    mergeSuccessBanner:
+      'Time mesclado! {count} Pokémon adicionados à sua conta.',
+    mergeSkippedNotice:
+      '({duplicates} duplicados, {overflow} sem espaço disponível)',
+    dismissBanner: 'Fechar',
+    errorTeamFull: 'Seu time já atingiu o limite máximo de 6 Pokémon.',
+    errorDuplicate: 'Este Pokémon já faz parte do seu time.',
+    errorGeneric: 'Não foi possível atualizar o time agora.',
   },
   auth: {
     signInTitle: 'Entrar no MonDex',

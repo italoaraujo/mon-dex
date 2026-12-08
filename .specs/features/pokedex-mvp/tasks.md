@@ -408,10 +408,10 @@ T23 -> T24
 **Depends on**: T20
 **Requirement**: TEAM-01, TEAM-02, TEAM-03
 **Done when**:
-- [ ] Displays clear status badge (`Salvo localmente` / `Saved locally` vs `Sincronizado na conta` / `Account synced`)
-- [ ] Allows reordering and removing members while keeping slots compacted `1..k`
-- [ ] Component tests verify 6-slot layout, badge transitions, and reorder/remove interactions
-- [ ] Quick gate passes
+- [x] Displays clear status badge (`Salvo localmente` / `Saved locally` vs `Sincronizado na conta` / `Account synced`)
+- [x] Allows reordering and removing members while keeping slots compacted `1..k`
+- [x] Component tests verify 6-slot layout, badge transitions, and reorder/remove interactions
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick

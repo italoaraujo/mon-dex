@@ -66,6 +66,9 @@ export interface AppDictionary {
   };
   team: {
     title: string;
+    subtitle: string;
+    guestHint: string;
+    guestSignInCta: string;
     addToTeam: string;
     inTeam: string;
     teamFull: string;
@@ -73,6 +76,17 @@ export interface AppDictionary {
     savedLocallyBadge: string;
     accountSyncedBadge: string;
     slotsCounter: string;
+    slotLabel: string;
+    emptySlotTitle: string;
+    emptySlotCta: string;
+    movePrevious: string;
+    moveNext: string;
+    mergeSuccessBanner: string;
+    mergeSkippedNotice: string;
+    dismissBanner: string;
+    errorTeamFull: string;
+    errorDuplicate: string;
+    errorGeneric: string;
   };
   auth: {
     signInTitle: string;
