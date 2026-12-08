@@ -330,10 +330,10 @@ T23 -> T24
 **Depends on**: T15
 **Requirement**: I18N-01, I18N-02
 **Done when**:
-- [ ] URLs never carry `/pt-BR` or `/en` prefixes
-- [ ] Invalid cookie values sanitize cleanly to `pt-BR`
-- [ ] Unit tests verify locale resolution, dictionary completeness, and API client error handling
-- [ ] Quick gate passes
+- [x] URLs never carry `/pt-BR` or `/en` prefixes
+- [x] Invalid cookie values sanitize cleanly to `pt-BR`
+- [x] Unit tests verify locale resolution, dictionary completeness, and API client error handling
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
