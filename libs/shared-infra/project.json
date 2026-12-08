@@ -1,0 +1,19 @@
+{
+  "name": "shared-infra",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared-infra/src",
+  "projectType": "library",
+  "tags": ["scope:shared-infra", "type:infra-lib", "platform:node"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/shared-infra",
+        "main": "libs/shared-infra/src/index.ts",
+        "tsConfig": "libs/shared-infra/tsconfig.lib.json",
+        "assets": ["libs/shared-infra/*.md"]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "trainer",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/trainer/src",
+  "projectType": "library",
+  "tags": ["scope:trainer", "type:domain-lib", "platform:node"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/trainer",
+        "main": "libs/trainer/src/index.ts",
+        "tsConfig": "libs/trainer/tsconfig.lib.json",
+        "assets": ["libs/trainer/*.md"]
+      }
+    }
+  }
+}
