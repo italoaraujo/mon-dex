@@ -187,9 +187,9 @@ T23 -> T24
 **Depends on**: T6
 **Requirement**: SYNC-01, SYNC-03, I18N-02
 **Done when**:
-- [ ] Fetches Pokémon, species, types, abilities, and evolution chains with bounded concurrency
-- [ ] Unit tests with mocked HTTP verify retry recovery, timeout/5xx `CatalogExternalSyncError`, and `en` fallback extraction
-- [ ] Quick gate passes
+- [x] Fetches Pokémon, species, types, abilities, and evolution chains with bounded concurrency
+- [x] Unit tests with mocked HTTP verify retry recovery, timeout/5xx `CatalogExternalSyncError`, and `en` fallback extraction
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
