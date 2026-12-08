@@ -201,10 +201,10 @@ T23 -> T24
 **Depends on**: T7
 **Requirement**: SYNC-02, CAT-01, CAT-02, CAT-03, CAT-04
 **Done when**:
-- [ ] Re-syncing IDs upserts cleanly with zero duplicates across translations, types, abilities, and chains
-- [ ] Search supports `#025`, `25`, and case-insensitive substring matching combined with type filter
-- [ ] Unit/repository tests verify query filters, ordering, and idempotency
-- [ ] Quick gate passes
+- [x] Re-syncing IDs upserts cleanly with zero duplicates across translations, types, abilities, and chains
+- [x] Search supports `#025`, `25`, and case-insensitive substring matching combined with type filter
+- [x] Unit/repository tests verify query filters, ordering, and idempotency
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
