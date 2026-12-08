@@ -265,11 +265,11 @@ T23 -> T24
 **Depends on**: T11
 **Requirement**: TEAM-01, TEAM-02, TEAM-03, AUTH-02
 **Done when**:
-- [ ] Adding 7th member throws `TeamFullError`; adding existing member throws `DuplicateTeamPokemonError`
-- [ ] Removing member compacts remaining slot positions `1..k`
-- [ ] `mergeGuestPokemon` fills free slots up to 6 and skips duplicates/unsynced IDs without throwing
-- [ ] Unit tests cover every invariant and edge case 1:1
-- [ ] Quick gate passes
+- [x] Adding 7th member throws `TeamFullError`; adding existing member throws `DuplicateTeamPokemonError`
+- [x] Removing member compacts remaining slot positions `1..k`
+- [x] `mergeGuestPokemon` fills free slots up to 6 and skips duplicates/unsynced IDs without throwing
+- [x] Unit tests cover every invariant and edge case 1:1
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
