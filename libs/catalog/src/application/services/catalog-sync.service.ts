@@ -103,6 +103,11 @@ export class CatalogSyncService {
         error instanceof CatalogExternalSyncError
           ? error.code
           : 'CATALOG_SYNC_FAILED';
+      const rawMessage =
+        error instanceof Error ? error.message : 'Catalog sync failed';
+      this.logger.error(
+        `Catalog sync failed for range ${request.fromId}..${request.toId} after ${syncedCount} synced: ${rawMessage}`,
+      );
       await this.repository.finishSyncLog(
         logId,
         'FAILED',
@@ -112,9 +117,7 @@ export class CatalogSyncService {
       if (error instanceof CatalogExternalSyncError) {
         throw error;
       }
-      throw new CatalogExternalSyncError(
-        error instanceof Error ? error.message : 'Catalog sync failed',
-      );
+      throw new CatalogExternalSyncError();
     } finally {
       this.syncInProgress = false;
     }

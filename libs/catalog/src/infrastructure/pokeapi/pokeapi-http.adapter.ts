@@ -1,4 +1,4 @@
-import { Injectable, Optional } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
   CatalogEvolutionChain,
   EvolutionChainNodeData,
@@ -115,6 +115,7 @@ interface RawPokeApiEvolutionChain {
 
 @Injectable()
 export class PokeApiHttpAdapter {
+  private readonly logger = new Logger(PokeApiHttpAdapter.name);
   private readonly baseUrl: string;
   private readonly concurrency: number;
   private readonly timeoutMs: number;
@@ -262,9 +263,10 @@ export class PokeApiHttpAdapter {
           return (await res.json()) as T;
         }
         if (res.status !== 429 && res.status < 500) {
-          throw new CatalogExternalSyncError(
-            `PokeAPI returned non-retryable HTTP ${res.status}`,
+          this.logger.error(
+            `PokeAPI returned non-retryable HTTP ${res.status} for ${url}`,
           );
+          throw new CatalogExternalSyncError();
         }
         lastError = new Error(`PokeAPI HTTP ${res.status}`);
       } catch (error) {
@@ -280,9 +282,10 @@ export class PokeApiHttpAdapter {
       }
     }
 
-    throw new CatalogExternalSyncError(
-      lastError instanceof Error ? lastError.message : 'PokeAPI request failed',
-    );
+    const rawDetail =
+      lastError instanceof Error ? lastError.message : 'PokeAPI request failed';
+    this.logger.error(`PokeAPI fetch exhausted retries for ${url}: ${rawDetail}`);
+    throw new CatalogExternalSyncError();
   }
 
   private async fetchType(url: string): Promise<CatalogUpsertTypeInput> {

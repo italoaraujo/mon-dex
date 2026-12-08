@@ -80,6 +80,7 @@ function createFixtureBundles(): Record<number, FetchedPokemonBundle> {
     slug: 'overgrow',
     translations: {
       en: { name: 'Overgrow', description: 'Powers up Grass moves.' },
+      'pt-BR': { name: 'Supercrescimento', description: null },
     },
   };
   const staticAbility = {
@@ -87,6 +88,13 @@ function createFixtureBundles(): Record<number, FetchedPokemonBundle> {
     slug: 'static',
     translations: {
       en: { name: 'Static', description: 'May cause paralysis.' },
+    },
+  };
+  const lightningRod = {
+    id: 31,
+    slug: 'lightning-rod',
+    translations: {
+      en: { name: 'Lightning Rod', description: 'Draws in Electric moves.' },
     },
   };
   const blaze = {
@@ -97,7 +105,7 @@ function createFixtureBundles(): Record<number, FetchedPokemonBundle> {
     },
   };
 
-  return {
+  const bundles: Record<number, FetchedPokemonBundle> = {
     1: {
       pokemon: {
         id: 1,
@@ -179,19 +187,59 @@ function createFixtureBundles(): Record<number, FetchedPokemonBundle> {
           },
         },
         types: [{ typeId: 13, slot: 1 }],
-        abilities: [{ abilityId: 9, isHidden: false, slot: 1 }],
+        abilities: [
+          { abilityId: 9, isHidden: false, slot: 1 },
+          { abilityId: 31, isHidden: true, slot: 3 },
+        ],
       },
       types: [electricType],
-      abilities: [staticAbility],
+      abilities: [staticAbility, lightningRod],
       evolutionChain: pikachuChain,
     },
   };
+
+  for (let id = 1; id <= 151; id += 1) {
+    if (bundles[id]) continue;
+    bundles[id] = {
+      pokemon: {
+        id,
+        slug: `gen1-pokemon-${id}`,
+        heightDecimeters: 10,
+        weightHectograms: 100,
+        hp: 50,
+        attack: 50,
+        defense: 50,
+        specialAttack: 50,
+        specialDefense: 50,
+        speed: 50,
+        spriteDefault: `https://img/${id}.png`,
+        spriteArtwork: `https://img/art/${id}.png`,
+        evolutionChainId: null,
+        translations: {
+          en: {
+            name: `Pokemon ${id}`,
+            genus: 'Fixture Pokémon',
+            flavorText: `Synced entry #${id}.`,
+          },
+        },
+        types: [{ typeId: 12, slot: 1 }],
+        abilities: [{ abilityId: 65, isHidden: false, slot: 1 }],
+      },
+      types: [grassType],
+      abilities: [overgrow],
+      evolutionChain: null,
+    };
+  }
+
+  return bundles;
 }
 
 describe('Catalog API (e2e)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   const fixtures = createFixtureBundles();
+
+  let fetchOverride: ((id: number) => Promise<FetchedPokemonBundle>) | null = null;
 
   const mockPokeApi: Partial<PokeApiHttpAdapter> = {
     clearBatchCache: jest.fn(),
@@ -203,6 +251,9 @@ describe('Catalog API (e2e)', () => {
       return out;
     },
     fetchPokemonBundle: jest.fn(async (id: number) => {
+      if (fetchOverride) {
+        return fetchOverride(id);
+      }
       const bundle = fixtures[id];
       if (!bundle) {
         throw new Error(`Unexpected fixture id ${id}`);
@@ -263,35 +314,130 @@ describe('Catalog API (e2e)', () => {
   });
 
   it('catalog sync persists Gen 1 range idempotently', async () => {
-    for (const id of [1, 4, 25]) {
-      const res = await request(app.getHttpServer())
-        .post('/api/v1/catalog/sync')
-        .set('X-Sync-Key', SYNC_KEY)
-        .send({ fromId: id, toId: id })
-        .expect(200);
+    const res = await request(app.getHttpServer())
+      .post('/api/v1/catalog/sync')
+      .set('X-Sync-Key', SYNC_KEY)
+      .send({ fromId: 1, toId: 151 })
+      .expect(200);
 
-      expect(res.body).toEqual({
-        fromId: id,
-        toId: id,
-        syncedCount: 1,
-        status: 'COMPLETED',
-      });
-    }
+    expect(res.body).toEqual({
+      fromId: 1,
+      toId: 151,
+      syncedCount: 151,
+      status: 'COMPLETED',
+    });
 
-    const count = await prisma.catalogPokemon.count();
-    expect(count).toBe(3);
+    expect(await prisma.catalogPokemon.count()).toBe(151);
+    expect(await prisma.catalogType.count()).toBe(3);
+    expect(await prisma.catalogAbility.count()).toBe(4);
+    expect(await prisma.catalogEvolutionChain.count()).toBe(2);
+
+    const pikachuRow = await prisma.catalogPokemon.findUnique({
+      where: { id: 25 },
+      include: { types: true, abilities: true, evolutionChain: true },
+    });
+    expect(pikachuRow).toMatchObject({
+      id: 25,
+      hp: 35,
+      attack: 55,
+      defense: 40,
+      specialAttack: 50,
+      specialDefense: 50,
+      speed: 90,
+      evolutionChainId: 10,
+    });
+    expect(pikachuRow?.types).toHaveLength(1);
+    expect(pikachuRow?.abilities).toHaveLength(2);
   });
 
   it('catalog sync re-run produces zero duplicate records', async () => {
     await request(app.getHttpServer())
       .post('/api/v1/catalog/sync')
       .set('X-Sync-Key', SYNC_KEY)
-      .send({ fromId: 25, toId: 25 })
+      .send({ fromId: 1, toId: 151 })
       .expect(200);
 
-    expect(await prisma.catalogPokemon.count()).toBe(3);
+    expect(await prisma.catalogPokemon.count()).toBe(151);
     expect(await prisma.catalogType.count()).toBe(3);
-    expect(await prisma.catalogAbility.count()).toBe(3);
+    expect(await prisma.catalogAbility.count()).toBe(4);
+    expect(await prisma.catalogEvolutionChain.count()).toBe(2);
+  });
+
+  it('POST /api/v1/catalog/sync returns 409 CATALOG_SYNC_IN_PROGRESS on concurrent request', async () => {
+    let releaseFirst!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      releaseFirst = resolve;
+    });
+
+    let markEnteredFetch!: () => void;
+    const enteredFetch = new Promise<void>((resolve) => {
+      markEnteredFetch = resolve;
+    });
+
+    fetchOverride = async (id: number) => {
+      if (id === 1) {
+        markEnteredFetch();
+        await gate;
+      }
+      const bundle = fixtures[id];
+      if (!bundle) throw new Error(`Missing fixture ${id}`);
+      return bundle;
+    };
+
+    const firstPromise = request(app.getHttpServer())
+      .post('/api/v1/catalog/sync')
+      .set('X-Sync-Key', SYNC_KEY)
+      .send({ fromId: 1, toId: 1 })
+      .expect(200)
+      .then((res) => res);
+
+    try {
+      await enteredFetch;
+
+      const conflictRes = await request(app.getHttpServer())
+        .post('/api/v1/catalog/sync')
+        .set('X-Sync-Key', SYNC_KEY)
+        .send({ fromId: 1, toId: 1 })
+        .expect(409);
+
+      expect(conflictRes.body.code).toBe('CATALOG_SYNC_IN_PROGRESS');
+
+      releaseFirst();
+      const firstRes = await firstPromise;
+      expect(firstRes.body.status).toBe('COMPLETED');
+    } finally {
+      releaseFirst();
+      fetchOverride = null;
+      await firstPromise.catch(() => undefined);
+    }
+  });
+
+  it('catalog sync upstream failure preserves committed PostgreSQL rows and returns sanitized HTTP 502', async () => {
+    fetchOverride = async (id: number) => {
+      if (id === 2) {
+        throw new Error('connect ECONNREFUSED 10.0.0.5:5432 password=secret');
+      }
+      const bundle = fixtures[id];
+      if (!bundle) throw new Error(`Missing fixture ${id}`);
+      return bundle;
+    };
+
+    const errorRes = await request(app.getHttpServer())
+      .post('/api/v1/catalog/sync')
+      .set('X-Sync-Key', SYNC_KEY)
+      .send({ fromId: 1, toId: 2 })
+      .expect(502);
+
+    fetchOverride = null;
+
+    expect(errorRes.body).toMatchObject({
+      statusCode: 502,
+      code: 'CATALOG_EXTERNAL_SYNC_ERROR',
+      message: 'Failed to synchronize catalog data from PokeAPI',
+    });
+    expect(JSON.stringify(errorRes.body)).not.toContain('password');
+    expect(JSON.stringify(errorRes.body)).not.toContain('10.0.0.5');
+    expect(await prisma.catalogPokemon.count()).toBe(151);
   });
 
   it('GET /api/v1/pokemons serves paginated catalog locally', async () => {
@@ -301,9 +447,9 @@ describe('Catalog API (e2e)', () => {
       .get('/api/v1/pokemons?page=1&limit=2&locale=pt-BR')
       .expect(200);
 
-    expect(res.body.totalItems).toBe(3);
-    expect(res.body.totalPages).toBe(2);
-    expect(res.body.items.map((p: { id: number }) => p.id)).toEqual([1, 4]);
+    expect(res.body.totalItems).toBe(151);
+    expect(res.body.totalPages).toBe(76);
+    expect(res.body.items.map((p: { id: number }) => p.id)).toEqual([1, 2]);
     expect(mockPokeApi.fetchPokemonBundle).not.toHaveBeenCalled();
   });
 
@@ -340,11 +486,27 @@ describe('Catalog API (e2e)', () => {
   });
 
   it('GET /api/v1/pokemons rejects out-of-bounds pagination with 400', async () => {
-    const res = await request(app.getHttpServer())
-      .get('/api/v1/pokemons?page=0&limit=99')
+    const lowPageRes = await request(app.getHttpServer())
+      .get('/api/v1/pokemons?page=0')
       .expect(400);
 
-    expect(res.body.code).toBe('VALIDATION_ERROR');
+    expect(lowPageRes.body.code).toBe('VALIDATION_ERROR');
+    expect(lowPageRes.body.issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ path: expect.arrayContaining(['page']) }),
+      ]),
+    );
+
+    const highLimitRes = await request(app.getHttpServer())
+      .get('/api/v1/pokemons?limit=61')
+      .expect(400);
+
+    expect(highLimitRes.body.code).toBe('VALIDATION_ERROR');
+    expect(highLimitRes.body.issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ path: expect.arrayContaining(['limit']) }),
+      ]),
+    );
   });
 
   it('GET /api/v1/pokemons/:idOrSlug returns full details and evolution tree', async () => {
@@ -355,7 +517,32 @@ describe('Catalog API (e2e)', () => {
     expect(res.body).toMatchObject({
       id: 25,
       slug: 'pikachu',
-      stats: { hp: 35, speed: 90, total: 320 },
+      heightDecimeters: 4,
+      weightHectograms: 60,
+      types: [{ slug: 'electric', name: 'Elétrico' }],
+      stats: {
+        hp: 35,
+        attack: 55,
+        defense: 40,
+        specialAttack: 50,
+        specialDefense: 50,
+        speed: 90,
+        total: 320,
+      },
+      abilities: [
+        {
+          slug: 'static',
+          name: 'Static',
+          description: 'May cause paralysis.',
+          isHidden: false,
+        },
+        {
+          slug: 'lightning-rod',
+          name: 'Lightning Rod',
+          description: 'Draws in Electric moves.',
+          isHidden: true,
+        },
+      ],
       flavorText: 'Stores electricity in its cheeks.',
       evolutionChain: {
         speciesId: 172,
@@ -378,6 +565,16 @@ describe('Catalog API (e2e)', () => {
       .expect(404);
 
     expect(res.body.code).toBe('CATALOG_POKEMON_NOT_FOUND');
+
+    const overflowRes = await request(app.getHttpServer())
+      .get('/api/v1/pokemons/999999999999')
+      .expect(404);
+    expect(overflowRes.body.code).toBe('CATALOG_POKEMON_NOT_FOUND');
+
+    const overflowSearchRes = await request(app.getHttpServer())
+      .get('/api/v1/pokemons?search=999999999999')
+      .expect(200);
+    expect(overflowSearchRes.body.items).toEqual([]);
     expect(mockPokeApi.fetchPokemonBundle).not.toHaveBeenCalled();
   });
 });

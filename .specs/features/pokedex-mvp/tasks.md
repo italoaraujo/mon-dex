@@ -477,9 +477,11 @@ Proof: run api-e2e | ✓ catalog sync re-run produces zero duplicate records
 Proof: run api-e2e | ✓ catalog sync rejects missing or invalid X-Sync-Key with 401
 
 **C4** - Concurrent sync request returns HTTP 409 `CATALOG_SYNC_IN_PROGRESS` (SYNC-03, AC 4)
+Proof: run api-e2e | ✓ POST /api/v1/catalog/sync returns 409 CATALOG_SYNC_IN_PROGRESS on concurrent request
 Proof: run unit | ✓ CatalogSyncService rejects concurrent execution with CATALOG_SYNC_IN_PROGRESS
 
 **C5** - Upstream PokéAPI failure preserves committed records and returns sanitized HTTP 502 (SYNC-03, AC 5)
+Proof: run api-e2e | ✓ catalog sync upstream failure preserves committed PostgreSQL rows and returns sanitized HTTP 502
 Proof: run unit | ✓ CatalogSyncService preserves committed rows and throws CatalogExternalSyncError on upstream failure
 
 **C6** - `GET /api/v1/pokemons` returns paginated Pokémon ordered by Pokédex number from PostgreSQL without calling PokéAPI (CAT-01, AC 1)
@@ -505,6 +507,7 @@ Proof: run api-e2e | ✓ GET /api/v1/pokemons/:idOrSlug returns 404 for unknown 
 
 **C13** - Unsynced cross-gen evolution nodes mark `isSynced: false` and render non-clickable badge (CAT-05, AC 3)
 Proof: run unit | ✓ CatalogEvolutionChain marks unsynced species nodes as non-clickable
+Proof: run unit | ✓ renders synced evolution nodes as clickable links and unsynced cross-gen nodes as non-clickable badges
 
 **C14** - Clicking a synced evolution node navigates to `/pokemon/[idOrSlug]` (CAT-05, AC 4)
 Proof: run web-e2e | ✓ navigates through clickable evolution chain nodes
@@ -520,9 +523,12 @@ Proof: run api-e2e | ✓ authenticated trainer team CRUD persists slots in Postg
 
 **C18** - Adding 7th Pokémon returns HTTP 422 `TEAM_FULL` in API and blocks addition in guest mode (TEAM-03, AC 4)
 Proof: run api-e2e | ✓ POST /api/v1/trainer/team/members returns 422 TEAM_FULL on 7th slot
+Proof: run unit | ✓ enforces max 6 slots, duplicate prevention, removal compaction, and reorder in guest localStorage
+Proof: run web-e2e | ✓ guest manages localStorage team with local status badge
 
 **C19** - Adding duplicate Pokémon returns HTTP 409 `TEAM_DUPLICATE_POKEMON` in API and blocks duplicate in guest mode (TEAM-03, AC 5)
 Proof: run api-e2e | ✓ POST /api/v1/trainer/team/members returns 409 TEAM_DUPLICATE_POKEMON on duplicate
+Proof: run unit | ✓ enforces max 6 slots, duplicate prevention, removal compaction, and reorder in guest localStorage
 
 **C20** - Signing up/in with guest team merges non-duplicate slots up to 6, clears `localStorage`, and shows account-synced badge (AUTH-02, AC 6)
 Proof: run web-e2e | ✓ guest team merges automatically into PostgreSQL upon sign-up

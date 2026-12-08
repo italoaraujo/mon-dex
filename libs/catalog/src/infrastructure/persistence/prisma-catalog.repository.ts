@@ -196,7 +196,7 @@ export class PrismaCatalogRepository implements CatalogRepository {
       ];
       if (numericMatch?.[1]) {
         const parsedId = Number.parseInt(numericMatch[1], 10);
-        if (parsedId > 0) {
+        if (parsedId > 0 && parsedId <= 2_147_483_647) {
           orConditions.unshift({ id: parsedId });
         }
       }
@@ -226,9 +226,13 @@ export class PrismaCatalogRepository implements CatalogRepository {
   async findByIdOrSlug(idOrSlug: string) {
     const normalized = idOrSlug.trim().toLowerCase();
     const numericMatch = normalized.match(/^#?(\d+)$/);
-    const where: Prisma.CatalogPokemonWhereUniqueInput = numericMatch?.[1]
-      ? { id: Number.parseInt(numericMatch[1], 10) }
-      : { slug: normalized };
+    const parsedId = numericMatch?.[1]
+      ? Number.parseInt(numericMatch[1], 10)
+      : NaN;
+    const where: Prisma.CatalogPokemonWhereUniqueInput =
+      Number.isInteger(parsedId) && parsedId > 0 && parsedId <= 2_147_483_647
+        ? { id: parsedId }
+        : { slug: normalized };
 
     const row = await this.prisma.catalogPokemon.findUnique({
       where,

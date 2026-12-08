@@ -211,4 +211,28 @@ describe('PrismaCatalogRepository & CatalogPokemonReaderAdapter', () => {
     expect(map.get(25)?.name).toBe('Pikachu');
     expect(map.get(999)).toBeUndefined();
   });
+
+  it('guards against PostgreSQL INT4 overflow on oversized numeric search or ID lookups', async () => {
+    const { prisma } = createMockPrisma();
+    const repo = new PrismaCatalogRepository(prisma as unknown as PrismaService);
+
+    await repo.findPaginated({
+      page: 1,
+      limit: 20,
+      search: '999999999999',
+      locale: 'pt-BR',
+    });
+
+    const paginatedWhere = prisma.catalogPokemon.findMany.mock.calls[0]?.[0]
+      ?.where as { AND: Array<{ OR: Array<Record<string, unknown>> }> };
+    const orClauses = paginatedWhere.AND[0]?.OR ?? [];
+    expect(orClauses.some((clause) => 'id' in clause)).toBe(false);
+
+    await repo.findByIdOrSlug('999999999999');
+    expect(prisma.catalogPokemon.findUnique).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { slug: '999999999999' },
+      }),
+    );
+  });
 });

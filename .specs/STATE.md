@@ -45,10 +45,10 @@
 ## Handoff
 
 - **Feature**: pokedex-mvp (`.specs/features/pokedex-mvp`)
-- **Phase / Task**: Phase 6 complete (T23-T24); running tlc-spec-driven final verification
+- **Phase / Task**: Phase 6 complete (T23-T24); all Verifier findings fixed and verified
 - **Completed**: T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24
-- **In-progress**: Final proof verification & independent audit
-- **Next step**: Complete `check_proofs.py pokedex-mvp`, independent Verifier review, and `validate_verification.py pokedex-mvp`.
+- **In-progress**: none
+- **Next step**: Final `check_proofs.py` and `validate_verification.py --strict` closure for `pokedex-mvp`
 - **Blockers**: none
 - **Uncommitted files**: none
 - **Branch**: main
