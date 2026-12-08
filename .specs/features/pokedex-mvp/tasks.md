@@ -442,9 +442,9 @@ T23 -> T24
 **Depends on**: T22
 **Requirement**: SYNC-01, TEAM-02, AUTH-01
 **Done when**:
-- [ ] Script exits 0 on valid architecture and exits non-zero when a forbidden cross-module import or cross-schema FK is detected
-- [ ] Unit tests verify both passing and failing violation fixtures
-- [ ] Quick gate passes
+- [x] Script exits 0 on valid architecture and exits non-zero when a forbidden cross-module import or cross-schema FK is detected
+- [x] Unit tests verify both passing and failing violation fixtures
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick

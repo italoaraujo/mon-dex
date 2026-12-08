@@ -5,7 +5,8 @@
   "license": "MIT",
   "scripts": {
     "build": "nx run-many -t build",
-    "lint": "nx run-many -t lint",
+    "verify:boundaries": "node tools/scripts/verify-boundaries.mjs",
+    "lint": "node tools/scripts/verify-boundaries.mjs && nx run-many -t lint",
     "test": "nx run-many -t test --output-style=stream",
     "e2e": "nx run-many -t e2e --output-style=stream"
   },
