@@ -126,9 +126,9 @@ T23 -> T24
 **Depends on**: T2
 **Requirement**: CAT-01, CAT-04, TEAM-01, I18N-01
 **Done when**:
-- [ ] All request/response Zod schemas and reader port exported with zero Node/Prisma imports
-- [ ] Unit tests validate pagination bounds, search length, team 6-slot constraints, and locale fallback
-- [ ] Quick gate passes: `npx nx run-many -t test --output-style=stream`
+- [x] All request/response Zod schemas and reader port exported with zero Node/Prisma imports
+- [x] Unit tests validate pagination bounds, search length, team 6-slot constraints, and locale fallback
+- [x] Quick gate passes: `npx nx run-many -t test --output-style=stream`
 
 **Tests**: unit
 **Gate**: quick
