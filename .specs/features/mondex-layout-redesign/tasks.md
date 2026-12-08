@@ -173,10 +173,10 @@ T6 -> T7 -> T8
 **Depends on**: T6
 **Requirement**: UI-02
 **Done when**:
-- [ ] `FeaturedPokemonCard` renders 6 base stat bars (`HP`, `ATK`, `DEF`, `SP. ATK`, `SP. DEF`, `SPD`), `Base Stat Total`, `CAUGHT ✓`, and heart toggle wired to `TeamContext`
-- [ ] Clicking title or artwork navigates to `/pokemon/[slug]`
-- [ ] `catalog-view.spec.tsx` verifies `FeaturedPokemonCard`
-- [ ] Quick gate passes: `npx nx test web -- --verbose`
+- [x] `FeaturedPokemonCard` renders 6 base stat bars (`HP`, `ATK`, `DEF`, `SP. ATK`, `SP. DEF`, `SPD`), `Base Stat Total`, `CAUGHT ✓`, and heart toggle wired to `TeamContext`
+- [x] Clicking title or artwork navigates to `/pokemon/[slug]`
+- [x] `catalog-view.spec.tsx` verifies `FeaturedPokemonCard`
+- [x] Quick gate passes: `npx nx test web -- --verbose`
 
 **Tests**: unit
 **Gate**: quick
