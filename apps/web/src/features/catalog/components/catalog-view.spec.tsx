@@ -85,8 +85,8 @@ describe('CatalogView (Grid, Search, Type Filter & Pagination)', () => {
       </TeamContext.Provider>,
     );
 
-    expect(screen.getByText('#001')).toBeTruthy();
-    expect(screen.getByText('#004')).toBeTruthy();
+    expect(screen.getByText('#0001')).toBeTruthy();
+    expect(screen.getByText('#0004')).toBeTruthy();
     expect(screen.getByAltText('Bulbasaur').getAttribute('src')).toContain(
       'bulba-artwork.png',
     );

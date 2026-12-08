@@ -84,21 +84,21 @@ describe('Navbar & LanguageSwitcher', () => {
     render(<Navbar locale="pt-BR" dictionary={ptBrDictionary} />);
 
     const themeBtn = screen.getByTestId('theme-toggle');
+    expect(themeBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(themeBtn.getAttribute('aria-label')).toBe('Ativar tema claro');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+
+    fireEvent.click(themeBtn);
+
     expect(themeBtn.getAttribute('aria-pressed')).toBe('false');
     expect(themeBtn.getAttribute('aria-label')).toBe('Ativar tema escuro');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(window.localStorage.getItem('mondex.theme.v1')).toBe('light');
 
     fireEvent.click(themeBtn);
 
     expect(themeBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(themeBtn.getAttribute('aria-label')).toBe('Ativar tema claro');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(window.localStorage.getItem('mondex.theme.v1')).toBe('dark');
-
-    fireEvent.click(themeBtn);
-
-    expect(themeBtn.getAttribute('aria-pressed')).toBe('false');
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(window.localStorage.getItem('mondex.theme.v1')).toBe('light');
   });
 });

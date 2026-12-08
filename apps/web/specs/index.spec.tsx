@@ -73,7 +73,7 @@ describe('HomePage Server Component', () => {
       { cache: 'no-store' },
     );
     expect(mockListTypes).toHaveBeenCalledWith('pt-BR', { cache: 'no-store' });
-    expect(screen.getByText('#025')).toBeTruthy();
+    expect(screen.getByText('#0025')).toBeTruthy();
     expect(screen.getByText('Pikachu')).toBeTruthy();
   });
 });

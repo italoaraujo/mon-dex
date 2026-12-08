@@ -13,7 +13,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Approved**: 2026-12-08 - user: "Sim"
 **Build**: `npm run build; npm run lint`
 **Run catalog**: `npx jest --config libs/catalog/jest.config.ts --verbose`
-**Run web**: `npx nx test web -- --verbose`
+**Run web**: `npx jest --config apps/web/jest.config.ts --verbose`
 
 ---
 
@@ -105,10 +105,10 @@ T6 -> T7 -> T8
 **Depends on**: T2
 **Requirement**: UI-01, UI-03
 **Done when**:
-- [ ] Dark theme is default when no `localStorage` preference is stored
-- [ ] `formatPokedexNumber(25)` returns `#0025`
-- [ ] All 18 Pokémon types have dark neon card border/background classes
-- [ ] Quick gate passes: `npx nx test web -- --verbose`
+- [x] Dark theme is default when no `localStorage` preference is stored
+- [x] `formatPokedexNumber(25)` returns `#0025`
+- [x] All 18 Pokémon types have dark neon card border/background classes
+- [x] Quick gate passes: `npx nx test web -- --verbose`
 
 **Tests**: unit
 **Gate**: quick
