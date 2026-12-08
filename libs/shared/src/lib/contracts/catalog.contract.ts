@@ -60,6 +60,17 @@ export const PokemonTypeBadgeSchema = z.object({
 });
 export type PokemonTypeBadgeDto = z.infer<typeof PokemonTypeBadgeSchema>;
 
+export const PokemonBaseStatsSchema = z.object({
+  hp: z.number().int().min(0),
+  attack: z.number().int().min(0),
+  defense: z.number().int().min(0),
+  specialAttack: z.number().int().min(0),
+  specialDefense: z.number().int().min(0),
+  speed: z.number().int().min(0),
+  total: z.number().int().min(0),
+});
+export type PokemonBaseStatsDto = z.infer<typeof PokemonBaseStatsSchema>;
+
 export const PokemonSummarySchema = z.object({
   id: z.number().int().positive(),
   slug: z.string(),
@@ -67,6 +78,7 @@ export const PokemonSummarySchema = z.object({
   spriteDefault: z.string(),
   spriteArtwork: z.string(),
   types: z.array(PokemonTypeBadgeSchema),
+  stats: PokemonBaseStatsSchema.optional(),
 });
 export type PokemonSummaryDto = z.infer<typeof PokemonSummarySchema>;
 
@@ -80,17 +92,6 @@ export const PaginatedPokemonsResponseSchema = z.object({
 export type PaginatedPokemonsResponseDto = z.infer<
   typeof PaginatedPokemonsResponseSchema
 >;
-
-export const PokemonBaseStatsSchema = z.object({
-  hp: z.number().int().min(0),
-  attack: z.number().int().min(0),
-  defense: z.number().int().min(0),
-  specialAttack: z.number().int().min(0),
-  specialDefense: z.number().int().min(0),
-  speed: z.number().int().min(0),
-  total: z.number().int().min(0),
-});
-export type PokemonBaseStatsDto = z.infer<typeof PokemonBaseStatsSchema>;
 
 export const PokemonAbilityDetailSchema = z.object({
   slug: z.string(),

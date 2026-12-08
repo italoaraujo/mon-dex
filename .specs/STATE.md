@@ -42,6 +42,22 @@
 - **Date**: 2026-12-07
 - **Status**: active
 
+### AD-006 (active)
+- **Decision**: Keep bilingual (`pt-BR`/`en`) and `Light/Dark` switchers accessible via Profile/header controls while matching the mobile capture's exact `MONDEX` header on `/` (`en` matches capture labels verbatim, `pt-BR` translates them).
+- **Reason**: User chose "(Recommended) Manter suporte bilíngue (pt-BR/en) existente, usando os textos exatos da imagem no idioma EN e equivalentes em PT-BR" when asked about language and header controls.
+- **Trade-off**: Language and theme switchers move out of the main mobile top bar into the Profile/settings area so the top bar matches `home-mobile.jpg`.
+- **Scope**: `apps/web`.
+- **Date**: 2026-12-08
+- **Status**: active
+
+### AD-007 (active)
+- **Decision**: Use a responsive layout that matches `home-mobile.jpg` (2-column grid + bottom navigation bar) on mobile viewports and expands to a 3–4 column grid on desktop (`>= 1024px`) within the same dark cybernetic shell.
+- **Reason**: User chose "(Recommended) Layout responsivo: fiel ao mobile da imagem (grid 2 colunas + barra inferior) em telas pequenas, expandindo o grid (3-4 colunas) no desktop" when asked about desktop behavior.
+- **Trade-off**: Desktop viewports show more cards per row than the 2-column mobile capture.
+- **Scope**: `apps/web`.
+- **Date**: 2026-12-08
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: pokedex-mvp (`.specs/features/pokedex-mvp`)
