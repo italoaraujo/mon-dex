@@ -45,10 +45,10 @@
 ## Handoff
 
 - **Feature**: pokedex-mvp (`.specs/features/pokedex-mvp`)
-- **Phase / Task**: Phase 4 complete (T16-T19); ready for Phase 5 (T20)
-- **Completed**: T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19
+- **Phase / Task**: Phase 5 complete (T20-T22); ready for Phase 6 (T23)
+- **Completed**: T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22
 - **In-progress**: none
-- **Next step**: Await user go-ahead for Phase 5 (Frontend Dual-Mode "Meu Time" & Better Auth Flows: T20-T22).
+- **Next step**: Await user go-ahead for Phase 6 (Boundary Audit & Playwright E2E Suite: T23-T24).
 - **Blockers**: none
 - **Uncommitted files**: none
 - **Branch**: main

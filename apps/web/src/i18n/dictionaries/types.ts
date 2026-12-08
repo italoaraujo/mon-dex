@@ -91,11 +91,29 @@ export interface AppDictionary {
   auth: {
     signInTitle: string;
     signUpTitle: string;
+    signInSubtitle: string;
+    signUpSubtitle: string;
+    guestMergeHint: string;
     emailLabel: string;
     passwordLabel: string;
     nameLabel: string;
+    namePlaceholder: string;
+    emailPlaceholder: string;
+    passwordPlaceholder: string;
     submitSignIn: string;
     submitSignUp: string;
+    submitting: string;
+    switchToSignUpPrompt: string;
+    switchToSignUpLink: string;
+    switchToSignInPrompt: string;
+    switchToSignInLink: string;
+    invalidEmail: string;
+    passwordTooShort: string;
+    nameRequired: string;
+    invalidCredentials: string;
+    emailAlreadyExists: string;
+    tooManyAttempts: string;
+    genericAuthError: string;
   };
   types: Record<PokemonTypeSlug, string>;
 }

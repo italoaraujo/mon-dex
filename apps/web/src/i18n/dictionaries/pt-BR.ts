@@ -101,11 +101,33 @@ export const ptBrDictionary: AppDictionary = {
   auth: {
     signInTitle: 'Entrar no MonDex',
     signUpTitle: 'Criar conta de Treinador',
+    signInSubtitle:
+      'Acesse sua conta para gerenciar seu Meu Time sincronizado na nuvem.',
+    signUpSubtitle:
+      'Crie sua conta com e-mail e senha para salvar seu time em qualquer dispositivo.',
+    guestMergeHint:
+      'Seu time local salvo no navegador será mesclado automaticamente após entrar.',
     emailLabel: 'E-mail',
     passwordLabel: 'Senha',
     nameLabel: 'Nome do treinador',
+    namePlaceholder: 'Ex.: Ash Ketchum',
+    emailPlaceholder: 'treinador@pallet.town',
+    passwordPlaceholder: 'Mínimo de 8 caracteres',
     submitSignIn: 'Entrar',
     submitSignUp: 'Cadastrar',
+    submitting: 'Autenticando...',
+    switchToSignUpPrompt: 'Ainda não tem conta?',
+    switchToSignUpLink: 'Criar conta',
+    switchToSignInPrompt: 'Já possui uma conta?',
+    switchToSignInLink: 'Entrar',
+    invalidEmail: 'Informe um endereço de e-mail válido.',
+    passwordTooShort: 'A senha deve ter pelo menos 8 caracteres.',
+    nameRequired: 'Informe o nome do treinador (mínimo de 2 caracteres).',
+    invalidCredentials: 'E-mail ou senha inválidos.',
+    emailAlreadyExists: 'Já existe uma conta cadastrada com este e-mail.',
+    tooManyAttempts: 'Muitas tentativas. Aguarde um momento e tente novamente.',
+    genericAuthError:
+      'Não foi possível concluir a autenticação agora. Tente novamente.',
   },
   types: {
     normal: 'Normal',

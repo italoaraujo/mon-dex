@@ -423,10 +423,10 @@ T23 -> T24
 **Depends on**: T21
 **Requirement**: AUTH-01, AUTH-02
 **Done when**:
-- [ ] Validates email format and minimum 8-char password client-side with accessible error messages
-- [ ] Displays sanitized server authentication errors without exposing internals
-- [ ] Component tests cover form validation, auth submission, and post-login redirect
-- [ ] Quick gate passes
+- [x] Validates email format and minimum 8-char password client-side with accessible error messages
+- [x] Displays sanitized server authentication errors without exposing internals
+- [x] Component tests cover form validation, auth submission, and post-login redirect
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick

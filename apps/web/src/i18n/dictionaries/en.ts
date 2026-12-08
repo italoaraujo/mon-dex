@@ -97,11 +97,33 @@ export const enDictionary: AppDictionary = {
   auth: {
     signInTitle: 'Sign in to MonDex',
     signUpTitle: 'Create Trainer Account',
+    signInSubtitle:
+      'Access your account to manage your cloud-synced My Team.',
+    signUpSubtitle:
+      'Create an email and password account to save your team across devices.',
+    guestMergeHint:
+      'Your local browser team will be merged automatically after signing in.',
     emailLabel: 'Email',
     passwordLabel: 'Password',
     nameLabel: 'Trainer name',
+    namePlaceholder: 'e.g. Ash Ketchum',
+    emailPlaceholder: 'trainer@pallet.town',
+    passwordPlaceholder: 'Minimum 8 characters',
     submitSignIn: 'Sign in',
     submitSignUp: 'Create account',
+    submitting: 'Signing in...',
+    switchToSignUpPrompt: "Don't have an account?",
+    switchToSignUpLink: 'Sign up',
+    switchToSignInPrompt: 'Already have an account?',
+    switchToSignInLink: 'Sign in',
+    invalidEmail: 'Please enter a valid email address.',
+    passwordTooShort: 'Password must be at least 8 characters long.',
+    nameRequired: 'Please enter your trainer name (at least 2 characters).',
+    invalidCredentials: 'Invalid email or password.',
+    emailAlreadyExists: 'An account with this email already exists.',
+    tooManyAttempts: 'Too many attempts. Please wait a moment and try again.',
+    genericAuthError:
+      'Unable to complete authentication right now. Please try again.',
   },
   types: {
     normal: 'Normal',
