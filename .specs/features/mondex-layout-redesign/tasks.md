@@ -91,9 +91,9 @@ T6 -> T7 -> T8
 **Depends on**: T1
 **Requirement**: UI-01, UI-02, UI-03
 **Done when**:
-- [ ] All redesign keys exist in `en.ts` (matching capture labels verbatim) and `pt-BR.ts`
-- [ ] `apps/web/src/i18n/request.spec.ts` passes verifying key alignment
-- [ ] Quick gate passes: `npx nx test web -- --verbose`
+- [x] All redesign keys exist in `en.ts` (matching capture labels verbatim) and `pt-BR.ts`
+- [x] `apps/web/src/i18n/request.spec.ts` passes verifying key alignment
+- [x] Quick gate passes: `npx nx test web -- --verbose`
 
 **Tests**: unit
 **Gate**: quick

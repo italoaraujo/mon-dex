@@ -21,6 +21,20 @@ export interface AppDictionary {
     signUp: string;
     signOut: string;
     signedInAs: string;
+    trainerLabel: string;
+    trainerLevel: string;
+    notificationsLabel: string;
+    noNotifications: string;
+    comingSoonTitle: string;
+    comingSoonDescription: string;
+    closeModal: string;
+    bottomNav: {
+      home: string;
+      mondex: string;
+      scanner: string;
+      teams: string;
+      profile: string;
+    };
   };
   catalog: {
     heroTitle: string;
@@ -39,6 +53,26 @@ export interface AppDictionary {
     previousPage: string;
     nextPage: string;
     pageIndicator: string;
+    dexProgress: string;
+    scanButton: string;
+    voiceSearchLabel: string;
+    shinyFilter: string;
+    pokemonOfTheDay: string;
+    featuredBadge: string;
+    caughtBadge: string;
+    baseStatTotal: string;
+    evolutionLabel: string;
+    evolutionLevelValue: string;
+    browsePokemon: string;
+    viewAll: string;
+    statShort: {
+      hp: string;
+      atk: string;
+      def: string;
+      spAtk: string;
+      spDef: string;
+      spd: string;
+    };
   };
   detail: {
     backToCatalog: string;
