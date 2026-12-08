@@ -1,0 +1,79 @@
+import React from 'react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MONDEX_LOCALE_COOKIE } from '@mon-dex/shared';
+import { ptBrDictionary } from '../../i18n/dictionaries/pt-BR';
+import { Navbar } from './navbar';
+
+const mockRefresh = jest.fn();
+const mockPush = jest.fn();
+
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({
+    refresh: mockRefresh,
+    push: mockPush,
+  }),
+}));
+
+describe('Navbar & LanguageSwitcher', () => {
+  beforeEach(() => {
+    mockRefresh.mockReset();
+    mockPush.mockReset();
+    document.cookie = `${MONDEX_LOCALE_COOKIE}=pt-BR; Path=/`;
+  });
+
+  it('renders accessible navigation, guest links, and team slot badge count', () => {
+    render(
+      <Navbar locale="pt-BR" dictionary={ptBrDictionary} slotCount={4} />,
+    );
+
+    const nav = screen.getByRole('navigation', {
+      name: 'Navegação principal',
+    });
+    expect(nav).toBeTruthy();
+    expect(screen.getByTestId('team-slot-badge').textContent).toBe('4/6');
+    expect(
+      screen.getByRole('link', { name: 'Entrar' }).getAttribute('href'),
+    ).toBe('/auth/sign-in');
+    expect(
+      screen.getByRole('link', { name: 'Criar conta' }).getAttribute('href'),
+    ).toBe('/auth/sign-up');
+  });
+
+  it('switches language via MONDEX_LOCALE cookie and router.refresh without changing URL prefix', () => {
+    render(<Navbar locale="pt-BR" dictionary={ptBrDictionary} />);
+
+    const ptBtn = screen.getByRole('button', { name: 'PT-BR' });
+    const enBtn = screen.getByRole('button', { name: 'EN' });
+    expect(ptBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(enBtn.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(enBtn);
+
+    expect(document.cookie).toContain(`${MONDEX_LOCALE_COOKIE}=en`);
+    expect(mockRefresh).toHaveBeenCalledTimes(1);
+    expect(mockPush).not.toHaveBeenCalled();
+    expect(enBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('My Team')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Sign in' })).toBeTruthy();
+  });
+
+  it('displays authenticated trainer identity and triggers sign-out callback', async () => {
+    const onSignOut = jest.fn().mockResolvedValue(undefined);
+    render(
+      <Navbar
+        locale="pt-BR"
+        dictionary={ptBrDictionary}
+        user={{ id: 'u1', email: 'ash@pallet.town', name: 'Ash Ketchum' }}
+        onSignOut={onSignOut}
+      />,
+    );
+
+    expect(screen.getByText('Ash Ketchum')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Entrar' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sair' }));
+    await waitFor(() => {
+      expect(onSignOut).toHaveBeenCalledTimes(1);
+    });
+  });
+});

@@ -345,9 +345,9 @@ T23 -> T24
 **Depends on**: T16
 **Requirement**: I18N-01, TEAM-01, AUTH-01
 **Done when**:
-- [ ] Switching language updates `MONDEX_LOCALE` cookie and text labels without changing URL path
-- [ ] Component tests verify accessible roles, language toggle, and slot count display
-- [ ] Quick gate passes
+- [x] Switching language updates `MONDEX_LOCALE` cookie and text labels without changing URL path
+- [x] Component tests verify accessible roles, language toggle, and slot count display
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
