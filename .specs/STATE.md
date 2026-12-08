@@ -45,10 +45,10 @@
 ## Handoff
 
 - **Feature**: pokedex-mvp (`.specs/features/pokedex-mvp`)
-- **Phase / Task**: Specify + Design + Tasks awaiting user approval
-- **Completed**: none
+- **Phase / Task**: Phase 1 complete (T1-T5); ready for Phase 2 (T6)
+- **Completed**: T1, T2, T3, T4, T5
 - **In-progress**: none
-- **Next step**: Await user approval of `spec.md`, `design.md`, `tasks.md`, and `implementation_plan.md` before scaffolding Nx workspace.
-- **Blockers**: Awaiting user review and explicit approval
-- **Uncommitted files**: `.specs/STATE.md`, `.specs/features/pokedex-mvp/*`
+- **Next step**: Await user go-ahead for Phase 2 (Catalog Domain & PokéAPI Sync Engine: T6-T10).
+- **Blockers**: none
+- **Uncommitted files**: none
 - **Branch**: main

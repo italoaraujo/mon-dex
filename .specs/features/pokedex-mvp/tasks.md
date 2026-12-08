@@ -154,9 +154,9 @@ T23 -> T24
 **Depends on**: T4
 **Requirement**: SYNC-03, CAT-04, TEAM-02
 **Done when**:
-- [ ] Unmapped exceptions return sanitized HTTP 500 JSON without internal details
-- [ ] Unit tests verify registered domain error mapping and unknown error sanitization
-- [ ] Quick gate passes
+- [x] Unmapped exceptions return sanitized HTTP 500 JSON without internal details
+- [x] Unit tests verify registered domain error mapping and unknown error sanitization
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
