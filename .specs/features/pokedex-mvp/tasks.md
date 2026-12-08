@@ -11,10 +11,10 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Design**: `.specs/features/pokedex-mvp/design.md`
 **Status**: In Progress
 **Approved**: 2026-12-07 - user: "Faça a fazer fase  1"
-**Build**: `[ ! -f package.json ] || npx nx run-many -t build; [ ! -f package.json ] || npx nx run-many -t lint`
-**Run unit**: `npx nx run-many -t test --output-style=stream`
-**Run api-e2e**: `npx nx e2e api-e2e --output-style=stream`
-**Run web-e2e**: `npx playwright test --reporter=list`
+**Build**: `[ ! -f package.json ] || ./node_modules/.bin/nx run-many -t build; [ ! -f package.json ] || ./node_modules/.bin/nx run-many -t lint`
+**Run unit**: `./node_modules/.bin/nx run-many -t test --output-style=stream`
+**Run api-e2e**: `./node_modules/.bin/nx e2e api-e2e --output-style=stream`
+**Run web-e2e**: `./node_modules/.bin/playwright test --reporter=list`
 
 ---
 
@@ -112,9 +112,9 @@ T23 -> T24
 **Depends on**: T1
 **Requirement**: SYNC-01, TEAM-02, AUTH-01
 **Done when**:
-- [ ] `docker-compose.yml` starts PostgreSQL 16 on port 5432 cleanly
-- [ ] `.env.example` documents `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `SYNC_API_KEY`, and `NEXT_PUBLIC_API_URL`
-- [ ] Build gate passes
+- [x] `docker-compose.yml` starts PostgreSQL 16 on port 5432 cleanly
+- [x] `.env.example` documents `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `SYNC_API_KEY`, and `NEXT_PUBLIC_API_URL`
+- [x] Build gate passes
 
 **Tests**: none
 **Gate**: build
