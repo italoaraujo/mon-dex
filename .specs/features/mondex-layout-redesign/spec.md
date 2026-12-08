@@ -117,12 +117,12 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| UI-01 | P1: Cybernetic MonDex Shell, Header, Dex Progress & Bottom Navigation | Design | Pending |
-| UI-02 | P1: Search Bar, Type Filter Pills & Featured "Pokémon of the Day" | Design | Pending |
-| UI-03 | P1: Browse Pokémon 2-Column Mobile / Responsive Grid with Stats & Heart Toggle | Design | Pending |
-| API-01 | P1: Browse Pokémon 2-Column Mobile / Responsive Grid with Stats & Heart Toggle | Design | Pending |
+| UI-01 | P1: Cybernetic MonDex Shell, Header, Dex Progress & Bottom Navigation | Implemented | Verified |
+| UI-02 | P1: Search Bar, Type Filter Pills & Featured "Pokémon of the Day" | Implemented | Verified |
+| UI-03 | P1: Browse Pokémon 2-Column Mobile / Responsive Grid with Stats & Heart Toggle | Implemented | Verified |
+| API-01 | P1: Browse Pokémon 2-Column Mobile / Responsive Grid with Stats & Heart Toggle | Implemented | Verified |
 
-**Coverage:** 4 total, 0 mapped to tasks, 4 unmapped ⚠️
+**Coverage:** 4 total, 4 mapped to tasks, 0 unmapped
 
 ---
 

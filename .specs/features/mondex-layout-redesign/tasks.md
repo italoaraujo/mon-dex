@@ -9,9 +9,9 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/mondex-layout-redesign/design.md`
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-12-08 - user: "Sim"
-**Build**: `npm run build; npm run lint`
+**Build**: `npx next build apps/web; node tools/scripts/verify-boundaries.mjs; npx eslint apps/web/src libs/catalog/src libs/shared/src`
 **Run catalog**: `npx jest --config libs/catalog/jest.config.ts --verbose`
 **Run web**: `npx jest --config apps/web/jest.config.ts --verbose`
 
@@ -188,10 +188,10 @@ T6 -> T7 -> T8
 **Depends on**: T7
 **Requirement**: UI-01, UI-02, UI-03
 **Done when**:
-- [ ] `PokemonCard` renders `#0025` format, uppercase type pills, two key stats (`HP` + secondary), artwork, and heart team toggle
-- [ ] `CatalogView` renders 2-column mobile grid (`grid-cols-2`), 3–4 columns on desktop, and matches `.specs/features/mondex-layout-redesign/captures/home-mobile.jpg`
-- [ ] `catalog-view.spec.tsx` passes for grid, search, type filter, empty/error states, pagination, and heart toggle
-- [ ] Build gate passes: `npm run build && npm run lint && npx nx test catalog -- --verbose && npx nx test web -- --verbose`
+- [x] `PokemonCard` renders `#0025` format, uppercase type pills, two key stats (`HP` + secondary), artwork, and heart team toggle
+- [x] `CatalogView` renders 2-column mobile grid (`grid-cols-2`), 3–4 columns on desktop, and matches `.specs/features/mondex-layout-redesign/captures/home-mobile.jpg`
+- [x] `catalog-view.spec.tsx` passes for grid, search, type filter, empty/error states, pagination, and heart toggle
+- [x] Build gate passes: `npm run build && npm run lint && npx nx test catalog -- --verbose && npx nx test web -- --verbose`
 
 **Tests**: unit
 **Gate**: build

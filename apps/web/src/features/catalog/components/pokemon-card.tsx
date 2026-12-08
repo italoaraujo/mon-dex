@@ -1,8 +1,11 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { PokemonSummaryDto } from '@mon-dex/shared';
+import type { PokemonBaseStatsDto, PokemonSummaryDto } from '@mon-dex/shared';
 import type { AppDictionary } from '../../../i18n/dictionaries/types';
-import { TeamToggleButton } from '../../team/components/team-toggle-button';
+import { useTeamContext } from '../../team/team-context';
 import { formatPokedexNumber, getTypeTheme } from '../type-theme';
 
 export interface PokemonCardProps {
@@ -10,7 +13,22 @@ export interface PokemonCardProps {
   dictionary: AppDictionary;
   inTeam?: boolean;
   isTeamFull?: boolean;
+  shinyMode?: boolean;
   onToggleTeam?: (pokemon: PokemonSummaryDto) => void | Promise<unknown>;
+}
+
+function getSecondaryStat(
+  stats: PokemonBaseStatsDto,
+  dictionary: AppDictionary,
+): { label: string; value: number } {
+  const candidates = [
+    { label: dictionary.catalog.statShort.spd, value: stats.speed },
+    { label: dictionary.catalog.statShort.atk, value: stats.attack },
+    { label: dictionary.catalog.statShort.def, value: stats.defense },
+  ];
+  return candidates.reduce((best, curr) =>
+    curr.value > best.value ? curr : best,
+  );
 }
 
 export function PokemonCard({
@@ -18,61 +36,128 @@ export function PokemonCard({
   dictionary,
   inTeam,
   isTeamFull,
+  shinyMode = false,
   onToggleTeam,
 }: PokemonCardProps) {
+  const team = useTeamContext();
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
+
   const primaryTheme = getTypeTheme(pokemon.types[0]?.slug);
   const imageSrc = pokemon.spriteArtwork || pokemon.spriteDefault;
+  const activeInTeam = inTeam ?? team.isInTeam(pokemon.id);
+  const teamIsFull = isTeamFull ?? team.slotCount >= team.maxSlots;
+
+  const secondaryStat = pokemon.stats
+    ? getSecondaryStat(pokemon.stats, dictionary)
+    : null;
+
+  const handleHeartClick = async () => {
+    setFeedback(null);
+    if (onToggleTeam) {
+      await onToggleTeam(pokemon);
+      return;
+    }
+
+    if (!activeInTeam && teamIsFull) {
+      setFeedback(dictionary.team.errorTeamFull);
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const result = await team.togglePokemon(pokemon);
+      if (!result.ok && result.errorCode === 'TEAM_FULL') {
+        setFeedback(dictionary.team.errorTeamFull);
+      } else if (!result.ok && result.errorCode) {
+        setFeedback(dictionary.team.errorGeneric);
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <article
-      className={`flex flex-col justify-between rounded-2xl border bg-gradient-to-b p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${primaryTheme.cardBorder} ${primaryTheme.cardBg}`}
+      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${primaryTheme.cardBorder} ${primaryTheme.cardBg}`}
     >
-      <Link href={`/pokemon/${pokemon.slug}`} className="group block">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
-            {formatPokedexNumber(pokemon.id)}
+      <div className="flex items-start justify-between gap-1">
+        <span className="font-mono text-[11px] font-semibold text-slate-400">
+          {formatPokedexNumber(pokemon.id)}
+        </span>
+
+        <button
+          type="button"
+          disabled={busy}
+          aria-pressed={activeInTeam}
+          aria-label={
+            activeInTeam ? dictionary.team.inTeam : dictionary.team.addToTeam
+          }
+          onClick={handleHeartClick}
+          className="shrink-0 rounded-full p-0.5 leading-none transition hover:bg-white/10"
+        >
+          <span
+            aria-hidden="true"
+            className={`text-base leading-none ${
+              activeInTeam ? 'text-rose-500' : 'text-slate-400 hover:text-rose-400'
+            }`}
+          >
+            {activeInTeam ? '♥' : '♡'}
           </span>
+        </button>
+      </div>
+
+      <Link
+        href={`/pokemon/${pokemon.slug}`}
+        className="group mt-0.5 flex items-end justify-between gap-1"
+      >
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <h3 className="truncate text-sm font-bold capitalize text-white group-hover:text-cyan-300 sm:text-base">
+            {pokemon.name}
+          </h3>
+
+          <ul className="flex flex-wrap gap-1" aria-label={pokemon.name}>
+            <li
+              className={`inline-block max-w-full truncate rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${primaryTheme.badge}`}
+            >
+              {pokemon.types.map((t) => t.name).join(' • ')}
+            </li>
+          </ul>
+
+          {pokemon.stats && secondaryStat ? (
+            <p className="pt-1 font-mono text-[10px] font-medium text-slate-300">
+              {dictionary.catalog.statShort.hp}{' '}
+              <span className="font-bold text-white">{pokemon.stats.hp}</span> •{' '}
+              {secondaryStat.label}{' '}
+              <span className="font-bold text-white">{secondaryStat.value}</span>
+            </p>
+          ) : null}
         </div>
 
-        <div className="my-3 flex h-36 items-center justify-center rounded-xl bg-white/75 p-2 dark:bg-slate-950/60">
+        <div className="relative flex h-20 w-20 shrink-0 items-center justify-center sm:h-24 sm:w-24">
           <Image
             unoptimized
             src={imageSrc}
             alt={pokemon.name}
-            width={136}
-            height={136}
-            className="h-32 w-32 object-contain transition group-hover:scale-105"
+            width={96}
+            height={96}
+            className={`h-20 w-20 object-contain transition group-hover:scale-105 sm:h-24 sm:w-24 ${
+              shinyMode ? 'hue-rotate-15 saturate-150' : ''
+            }`}
           />
+          {shinyMode ? (
+            <span className="absolute right-0 top-0 text-[10px]" aria-hidden="true">
+              ✨
+            </span>
+          ) : null}
         </div>
-
-        <h2 className="text-base font-bold capitalize text-slate-900 group-hover:text-red-600 dark:text-slate-100 dark:group-hover:text-red-400">
-          {pokemon.name}
-        </h2>
-
-        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={pokemon.name}>
-          {pokemon.types.map((badge) => {
-            const badgeTheme = getTypeTheme(badge.slug);
-            return (
-              <li
-                key={badge.slug}
-                className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeTheme.badge}`}
-              >
-                {badge.name}
-              </li>
-            );
-          })}
-        </ul>
       </Link>
 
-      <div className="mt-4 pt-2">
-        <TeamToggleButton
-          pokemon={pokemon}
-          dictionary={dictionary}
-          inTeam={inTeam}
-          isTeamFull={isTeamFull}
-          onToggle={onToggleTeam}
-        />
-      </div>
+      {feedback ? (
+        <p role="alert" className="mt-1 text-[10px] font-medium text-rose-400">
+          {feedback}
+        </p>
+      ) : null}
     </article>
   );
 }

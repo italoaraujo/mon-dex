@@ -35,6 +35,15 @@ const BULBASAUR: PokemonSummaryDto = {
     { slug: 'grass', name: 'Planta' },
     { slug: 'poison', name: 'Venenoso' },
   ],
+  stats: {
+    hp: 45,
+    attack: 49,
+    defense: 49,
+    specialAttack: 65,
+    specialDefense: 65,
+    speed: 45,
+    total: 318,
+  },
 };
 
 const CHARMANDER: PokemonSummaryDto = {
@@ -44,6 +53,36 @@ const CHARMANDER: PokemonSummaryDto = {
   spriteDefault: 'https://raw.githubusercontent.com/char-default.png',
   spriteArtwork: 'https://raw.githubusercontent.com/char-artwork.png',
   types: [{ slug: 'fire', name: 'Fogo' }],
+  stats: {
+    hp: 39,
+    attack: 52,
+    defense: 43,
+    specialAttack: 60,
+    specialDefense: 50,
+    speed: 65,
+    total: 309,
+  },
+};
+
+const CHARIZARD: PokemonSummaryDto = {
+  id: 6,
+  slug: 'charizard',
+  name: 'Charizard',
+  spriteDefault: 'https://raw.githubusercontent.com/charizard-default.png',
+  spriteArtwork: 'https://raw.githubusercontent.com/charizard-artwork.png',
+  types: [
+    { slug: 'fire', name: 'Fogo' },
+    { slug: 'flying', name: 'Voador' },
+  ],
+  stats: {
+    hp: 78,
+    attack: 84,
+    defense: 78,
+    specialAttack: 109,
+    specialDefense: 85,
+    speed: 100,
+    total: 534,
+  },
 };
 
 const SAMPLE_CATALOG: PaginatedPokemonsResponseDto = {
@@ -87,14 +126,14 @@ describe('CatalogView (Grid, Search, Type Filter & Pagination)', () => {
 
     expect(screen.getByText('#0001')).toBeTruthy();
     expect(screen.getByText('#0004')).toBeTruthy();
-    expect(screen.getByAltText('Bulbasaur').getAttribute('src')).toContain(
+    expect(screen.getAllByAltText('Bulbasaur')[0].getAttribute('src')).toContain(
       'bulba-artwork.png',
     );
-    expect(screen.getByText('Planta', { selector: 'li' })).toBeTruthy();
+    expect(screen.getByText('Planta • Venenoso', { selector: 'li' })).toBeTruthy();
 
-    const inTeamBtn = screen.getByRole('button', { name: 'No Meu Time' });
+    const inTeamBtns = screen.getAllByRole('button', { name: 'No Meu Time' });
     const addBtn = screen.getByRole('button', { name: 'Adicionar ao time' });
-    expect(inTeamBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(inTeamBtns[0].getAttribute('aria-pressed')).toBe('true');
     expect(addBtn.getAttribute('aria-pressed')).toBe('false');
 
     fireEvent.click(addBtn);
@@ -166,5 +205,58 @@ describe('CatalogView (Grid, Search, Type Filter & Pagination)', () => {
 
     fireEvent.click(nextBtn);
     expect(mockPush).toHaveBeenCalledWith('/?type=fire&page=2');
+  });
+
+  it('renders MonDex redesign with Dex banner, Featured card stats, 2-col browse cards, and heart team toggle', () => {
+    const togglePokemon = jest.fn().mockResolvedValue({ ok: true });
+
+    render(
+      <TeamContext.Provider
+        value={{
+          ...DEFAULT_TEAM_CONTEXT,
+          togglePokemon,
+        }}
+      >
+        <CatalogView
+          catalog={{
+            items: [CHARIZARD, BULBASAUR],
+            page: 1,
+            limit: 20,
+            totalItems: 2,
+            totalPages: 1,
+          }}
+          types={SAMPLE_TYPES}
+          dictionary={ptBrDictionary}
+        />
+      </TeamContext.Provider>,
+    );
+
+    expect(
+      screen.getByText('Kanto Dex: 151 / 151 • Nacional: 642 / 1025'),
+    ).toBeTruthy();
+    expect(screen.getByText('POKÉMON DO DIA')).toBeTruthy();
+    expect(screen.getByText('#0006 • Charizard')).toBeTruthy();
+    expect(screen.getByText('CAPTURADO ✓')).toBeTruthy();
+    expect(screen.getByText('534')).toBeTruthy();
+    expect(screen.getByText('EXPLORAR POKÉMON')).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: /Ver Todos/ }).getAttribute('href'),
+    ).toBe('/');
+
+    fireEvent.click(screen.getByRole('button', { name: 'SCAN' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    const shinyBtn = screen.getByRole('button', { name: /Shiny/ });
+    expect(shinyBtn.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(shinyBtn);
+    expect(shinyBtn.getAttribute('aria-pressed')).toBe('true');
+
+    const addButtons = screen.getAllByRole('button', {
+      name: 'Adicionar ao time',
+    });
+    fireEvent.click(addButtons[1]);
+    expect(togglePokemon).toHaveBeenCalledWith(CHARIZARD);
   });
 });
