@@ -24,7 +24,7 @@ export interface NavbarProps {
 export function Navbar({
   locale,
   dictionary,
-  user = null,
+  user,
   slotCount,
   onSignOut,
 }: NavbarProps) {
@@ -41,6 +41,7 @@ export function Navbar({
 
   const activeDictionary =
     selectedLocale === locale ? dictionary : getDictionary(selectedLocale);
+  const effectiveUser = user !== undefined ? user : team.user;
   const resolvedSlotCount = slotCount ?? team.slotCount;
   const slotsLabel = formatTemplate(activeDictionary.team.slotsCounter, {
     count: resolvedSlotCount,
@@ -56,6 +57,7 @@ export function Navbar({
           method: 'POST',
           credentials: 'include',
         });
+        team.notifySignedOut();
         router.refresh();
       }
     } finally {
@@ -107,10 +109,10 @@ export function Navbar({
             onLocaleChange={setSelectedLocale}
           />
 
-          {user ? (
+          {effectiveUser ? (
             <div className="flex items-center gap-2">
               <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
-                {user.name || user.email}
+                {effectiveUser.name || effectiveUser.email}
               </span>
               <button
                 type="button"

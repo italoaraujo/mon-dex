@@ -6,7 +6,7 @@ import type {
   PokemonTypeBadgeDto,
 } from '@mon-dex/shared';
 import { ptBrDictionary } from '../../../i18n/dictionaries/pt-BR';
-import { TeamContext } from '../../team/team-context';
+import { DEFAULT_TEAM_CONTEXT, TeamContext } from '../../team/team-context';
 import { CatalogView } from './catalog-view';
 
 const mockPush = jest.fn();
@@ -70,11 +70,9 @@ describe('CatalogView (Grid, Search, Type Filter & Pagination)', () => {
     render(
       <TeamContext.Provider
         value={{
+          ...DEFAULT_TEAM_CONTEXT,
           pokemonIds: [1],
           slotCount: 1,
-          maxSlots: 6,
-          isAuthenticated: false,
-          isPending: false,
           isInTeam: (id) => id === 1,
           togglePokemon,
         }}

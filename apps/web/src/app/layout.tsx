@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { Navbar } from '../components/layout/navbar';
+import { TeamProvider } from '../features/team/team-provider';
 import { getRequestI18n } from '../i18n/request';
 import { serverApiClient } from '../lib/api/api-client';
 import './global.css';
@@ -35,10 +36,12 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body className="min-h-screen bg-slate-50 text-slate-900">
-        <Navbar locale={locale} dictionary={dictionary} user={user} />
-        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          {children}
-        </main>
+        <TeamProvider initialUser={user} locale={locale}>
+          <Navbar locale={locale} dictionary={dictionary} />
+          <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            {children}
+          </main>
+        </TeamProvider>
       </body>
     </html>
   );

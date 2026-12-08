@@ -392,11 +392,11 @@ T23 -> T24
 **Depends on**: T19
 **Requirement**: TEAM-01, TEAM-02, TEAM-03, AUTH-02
 **Done when**:
-- [ ] Guest mutations enforce 6-slot limit and duplicate prevention locally
-- [ ] Corrupted `localStorage` resets safely to empty team without runtime crash
-- [ ] On transition from guest to authenticated session, merges non-duplicate slots and clears `mondex.guestTeam.v1`
-- [ ] Unit tests cover guest invariants, corrupted storage recovery, and merge flow
-- [ ] Quick gate passes
+- [x] Guest mutations enforce 6-slot limit and duplicate prevention locally
+- [x] Corrupted `localStorage` resets safely to empty team without runtime crash
+- [x] On transition from guest to authenticated session, merges non-duplicate slots and clears `mondex.guestTeam.v1`
+- [x] Unit tests cover guest invariants, corrupted storage recovery, and merge flow
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
