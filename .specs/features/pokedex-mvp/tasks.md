@@ -359,9 +359,9 @@ T23 -> T24
 **Depends on**: T17
 **Requirement**: CAT-01, CAT-02, CAT-03, I18N-01
 **Done when**:
-- [ ] Cards display Pokédex number (`#001`), official artwork, name, localized type badges, and quick Add/In-Team button
-- [ ] Component tests verify search query sync, type filter updates, empty state, and pagination navigation
-- [ ] Quick gate passes
+- [x] Cards display Pokédex number (`#001`), official artwork, name, localized type badges, and quick Add/In-Team button
+- [x] Component tests verify search query sync, type filter updates, empty state, and pagination navigation
+- [x] Quick gate passes
 
 **Tests**: unit
 **Gate**: quick
