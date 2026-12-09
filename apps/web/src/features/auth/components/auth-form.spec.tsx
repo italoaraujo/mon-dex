@@ -152,4 +152,31 @@ describe('AuthForm (Sign-In & Sign-Up)', () => {
       expect(mockRefresh).toHaveBeenCalledTimes(1);
     });
   });
+
+  it('renders cybernetic login UI with eye toggle and coming soon modal for social/reset controls', () => {
+    render(<SignInForm dictionary={ptBrDictionary} />);
+
+    expect(screen.getByText('MONDEX')).toBeTruthy();
+    expect(screen.getByText('BEM-VINDO, TREINADOR')).toBeTruthy();
+    expect(screen.getByText('Entrar na sua Conta')).toBeTruthy();
+    expect(screen.getByLabelText('Lembrar de mim')).toBeTruthy();
+
+    const passwordInput = screen.getByLabelText('Senha') as HTMLInputElement;
+    expect(passwordInput.type).toBe('password');
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar senha' }));
+    expect(passwordInput.type).toBe('text');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Google' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Esqueceu a senha?' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+
+    expect(
+      screen.getByRole('link', { name: 'Cadastre-se' }).getAttribute('href'),
+    ).toBe('/auth/sign-up');
+  });
 });

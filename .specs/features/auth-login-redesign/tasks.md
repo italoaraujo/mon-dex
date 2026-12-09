@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/auth-login-redesign/design.md`
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-12-08 - user: "Eu aprovo, pode iniciar."
 **Build**: `npx next build apps/web; node tools/scripts/verify-boundaries.mjs; npx eslint apps/web/src`
 **Run web**: `npx jest --config apps/web/jest.config.ts --verbose`
@@ -92,9 +92,9 @@ T3
 **Depends on**: T2
 **Requirement**: AUTHUI-01
 **Done when**:
-- [ ] `SignInForm` and `SignUpForm` render the cybernetic layout matching `captures/login-mobile.jpg`
-- [ ] Password visibility toggle, `ComingSoonModal` triggers, validation, sanitized error mapping, and guest team merge all work
-- [ ] Build gate passes: `npx next build apps/web && node tools/scripts/verify-boundaries.mjs && npx eslint apps/web/src && npx jest --config apps/web/jest.config.ts --verbose`
+- [x] `SignInForm` and `SignUpForm` render the cybernetic layout matching `captures/login-mobile.jpg`
+- [x] Password visibility toggle, `ComingSoonModal` triggers, validation, sanitized error mapping, and guest team merge all work
+- [x] Build gate passes: `npx next build apps/web && node tools/scripts/verify-boundaries.mjs && npx eslint apps/web/src && npx jest --config apps/web/jest.config.ts --verbose`
 
 **Tests**: unit
 **Gate**: build
