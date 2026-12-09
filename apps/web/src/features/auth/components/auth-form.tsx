@@ -126,7 +126,8 @@ function AuthCardShell({
           <div className="flex justify-start">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-[#121826] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-white"
+              aria-label={dictionary.detail.backToCatalog}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-700/80 bg-[#121826] text-slate-200 transition hover:border-cyan-400 hover:text-white"
             >
               <svg
                 aria-hidden="true"
@@ -134,7 +135,7 @@ function AuthCardShell({
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2.2}
-                className="h-3.5 w-3.5"
+                className="h-4 w-4"
               >
                 <path
                   strokeLinecap="round"
@@ -142,7 +143,6 @@ function AuthCardShell({
                   d="m15 18-6-6 6-6"
                 />
               </svg>
-              <span>{dictionary.detail.backToCatalog}</span>
             </Link>
           </div>
 
