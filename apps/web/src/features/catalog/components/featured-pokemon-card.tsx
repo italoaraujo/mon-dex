@@ -27,7 +27,8 @@ export function FeaturedPokemonCard({
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  const isInTeam = team.hasPokemon(pokemon.id);
+  const isInTeam = team.isInTeam(pokemon.id);
+  const isTeamFull = team.slotCount >= team.maxSlots;
   const imageSrc = pokemon.spriteArtwork || pokemon.spriteDefault;
   const stats = pokemon.stats ?? {
     hp: 78,
@@ -63,18 +64,18 @@ export function FeaturedPokemonCard({
       return;
     }
 
-    if (!isInTeam && team.isFull) {
+    if (!isInTeam && isTeamFull) {
       setFeedback(dictionary.team.errorTeamFull);
       return;
     }
 
     setBusy(true);
     try {
-      const result = isInTeam
-        ? await team.removePokemon(pokemon.id)
-        : await team.addPokemon(pokemon);
-      if (!result.ok && result.reason) {
-        setFeedback(result.reason);
+      const result = await team.togglePokemon(pokemon);
+      if (!result.ok && result.errorCode === 'TEAM_FULL') {
+        setFeedback(dictionary.team.errorTeamFull);
+      } else if (!result.ok && result.errorCode) {
+        setFeedback(dictionary.team.errorGeneric);
       }
     } finally {
       setBusy(false);
@@ -164,7 +165,7 @@ export function FeaturedPokemonCard({
               })}
             </ul>
 
-            <p className="pt-0.5 text-[11px] text-slate-400">
+            <p className="whitespace-nowrap pt-0.5 text-[11px] text-slate-400">
               {dictionary.catalog.baseStatTotal}:{' '}
               <span className="font-semibold text-slate-200">{stats.total}</span>{' '}
               • {dictionary.catalog.evolutionLabel}:{' '}

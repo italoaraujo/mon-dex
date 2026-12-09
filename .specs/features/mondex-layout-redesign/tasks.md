@@ -214,3 +214,10 @@ Proof: run web | ✓ renders MonDex redesign with Dex banner, Featured card stat
 
 **C5** - Mobile layout at `390x844` matches the binding capture without horizontal overflow (UI-01, AC 1; Edge Cases)
 Proof: browser captures/home-mobile.running.png
+
+---
+
+## Handoff
+
+- **Walked:** Visited `/` at `390x844` (stub API on `127.0.0.1:3301` + Next.js on `127.0.0.1:3300`), switched to `EN` via `trainer-pill`, verified zero horizontal overflow (`main` width `390`, `x=0`, horizontal wheel shift `0`), toggled Notifications bell (`No new notifications`), opened/closed `SCAN` modal (`Coming soon`), toggled `Shiny` pill (`aria-pressed="true"`), and toggled Charizard heart button (`Teams` badge updated to `1`). Saved `captures/home-mobile.running.png`.
+- **Dispatched:** none
