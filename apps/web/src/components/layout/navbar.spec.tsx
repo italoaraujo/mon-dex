@@ -7,19 +7,21 @@ import { Navbar } from './navbar';
 
 const mockRefresh = jest.fn();
 const mockPush = jest.fn();
+let mockPathname = '/';
 
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
     refresh: mockRefresh,
     push: mockPush,
   }),
-  usePathname: () => '/',
+  usePathname: () => mockPathname,
 }));
 
 describe('Navbar & LanguageSwitcher', () => {
   beforeEach(() => {
     mockRefresh.mockReset();
     mockPush.mockReset();
+    mockPathname = '/';
     document.cookie = `${MONDEX_LOCALE_COOKIE}=pt-BR; Path=/`;
     window.localStorage.clear();
     document.documentElement.classList.remove('dark');
@@ -139,5 +141,13 @@ describe('Navbar & LanguageSwitcher', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('hides global Navbar on /pokemon/* detail routes', () => {
+    mockPathname = '/pokemon/pikachu';
+    const { container } = render(
+      <Navbar locale="pt-BR" dictionary={ptBrDictionary} />,
+    );
+    expect(container.querySelector('header')).toBeNull();
   });
 });

@@ -80,9 +80,9 @@ T3 -> T4 -> T5
 **Depends on**: T1
 **Requirement**: DET-01
 **Done when**:
-- [ ] `Navbar` returns `null` when pathname is `/pokemon/pikachu`
-- [ ] `navbar.spec.tsx` verifies `Navbar` renders on `/` and hides on `/pokemon/pikachu`
-- [ ] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
+- [x] `Navbar` returns `null` when pathname is `/pokemon/pikachu`
+- [x] `navbar.spec.tsx` verifies `Navbar` renders on `/` and hides on `/pokemon/pikachu`
+- [x] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
 
 **Tests**: unit
 **Gate**: quick

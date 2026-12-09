@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import type { AuthenticatedUserDto } from '@mon-dex/shared';
 import { useTeamContext } from '../../features/team/team-context';
 import {
@@ -30,12 +30,17 @@ export function Navbar({
   onSignOut,
 }: NavbarProps) {
   const router = useRouter();
+  const pathname = usePathname() || '/';
   const team = useTeamContext();
   const [signingOut, setSigningOut] = useState(false);
   const [selectedLocale, setSelectedLocale] = useState<SupportedLocale>(locale);
   const [prevPropLocale, setPrevPropLocale] = useState<SupportedLocale>(locale);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  if (pathname.startsWith('/pokemon/')) {
+    return null;
+  }
 
   if (locale !== prevPropLocale) {
     setPrevPropLocale(locale);
