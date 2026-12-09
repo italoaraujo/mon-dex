@@ -123,6 +123,29 @@ function AuthCardShell({
     <>
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-sm flex-col items-center justify-between py-4">
         <div className="w-full space-y-5">
+          <div className="flex justify-start">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-[#121826] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-white"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                className="h-3.5 w-3.5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m15 18-6-6 6-6"
+                />
+              </svg>
+              <span>{dictionary.detail.backToCatalog}</span>
+            </Link>
+          </div>
+
           <div className="text-center">
             <Link
               href="/"

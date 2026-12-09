@@ -170,6 +170,9 @@ describe('AuthForm (Sign-In & Sign-Up)', () => {
     );
 
     expect(
+      screen.getByRole('link', { name: 'Voltar para a Pokédex' }).getAttribute('href'),
+    ).toBe('/');
+    expect(
       screen.getByRole('link', { name: 'MONDEX' }).getAttribute('href'),
     ).toBe('/');
     expect(screen.getByText('BEM-VINDO, TREINADOR')).toBeTruthy();
@@ -231,6 +234,9 @@ describe('AuthForm (Sign-In & Sign-Up)', () => {
     unmount();
 
     render(<SignUpForm dictionary={ptBrDictionary} />);
+    expect(
+      screen.getByRole('link', { name: 'Voltar para a Pokédex' }).getAttribute('href'),
+    ).toBe('/');
     expect(
       screen.getByRole('link', { name: 'Entrar' }).getAttribute('href'),
     ).toBe('/auth/sign-in');
