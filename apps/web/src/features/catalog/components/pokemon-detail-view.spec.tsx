@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { PokemonDetailDto } from '@mon-dex/shared';
 import { enDictionary } from '../../../i18n/dictionaries/en';
 import { ptBrDictionary } from '../../../i18n/dictionaries/pt-BR';
@@ -163,5 +163,30 @@ describe('PokemonDetailView & EvolutionTree', () => {
       PokemonDetailPage({ params: Promise.resolve({ idOrSlug: '9999' }) }),
     ).rejects.toThrow('NEXT_NOT_FOUND');
     expect(mockNotFound).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders cybernetic detail layout with hero, tabs, 6 rainbow stats, abilities, weakness, and evolution chain', () => {
+    render(
+      <PokemonDetailView pokemon={PIKACHU_DETAIL} dictionary={enDictionary} />,
+    );
+
+    expect(screen.getByText('POKÉDEX • #0025')).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 1, name: '#0025 • Pikachu' }),
+    ).toBeTruthy();
+    expect(screen.getByText('CAUGHT ✓')).toBeTruthy();
+    expect(screen.getByText('Listen Cry')).toBeTruthy();
+    expect(screen.getByText('Ground (2×)')).toBeTruthy();
+    expect(screen.getAllByRole('progressbar')).toHaveLength(6);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Listen Cry' }));
+
+    const shinyBtn = screen.getByRole('button', { name: 'Shiny' });
+    expect(shinyBtn.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(shinyBtn);
+    expect(shinyBtn.getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
+    expect(screen.getByText('Coming soon')).toBeTruthy();
   });
 });

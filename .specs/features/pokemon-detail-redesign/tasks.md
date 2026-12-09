@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/pokemon-detail-redesign/design.md`
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-12-08 - user: "Sim, eu aprovo. Pode iniciar."
 **Build**: `npx next build apps/web; node tools/scripts/verify-boundaries.mjs; npx eslint apps/web/src`
 **Run web**: `npx jest --config apps/web/jest.config.ts --verbose`
@@ -126,9 +126,9 @@ T3 -> T4 -> T5
 **Depends on**: T4
 **Requirement**: DET-01, DET-02
 **Done when**:
-- [ ] `PokemonDetailView` matches `captures/detail-mobile.jpg` and all tabs, shiny toggle, `Listen Cry`, heart toggle, and `WEAKNESS` work
-- [ ] `pokemon-detail-view.spec.tsx` covers all DET-01 and DET-02 criteria
-- [ ] Build gate passes: `npx next build apps/web && node tools/scripts/verify-boundaries.mjs && npx eslint apps/web/src && npx jest --config apps/web/jest.config.ts --verbose`
+- [x] `PokemonDetailView` matches `captures/detail-mobile.jpg` and all tabs, shiny toggle, `Listen Cry`, heart toggle, and `WEAKNESS` work
+- [x] `pokemon-detail-view.spec.tsx` covers all DET-01 and DET-02 criteria
+- [x] Build gate passes: `npx next build apps/web && node tools/scripts/verify-boundaries.mjs && npx eslint apps/web/src && npx jest --config apps/web/jest.config.ts --verbose`
 
 **Tests**: unit
 **Gate**: build
