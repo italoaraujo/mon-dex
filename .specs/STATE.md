@@ -58,6 +58,22 @@
 - **Date**: 2026-12-08
 - **Status**: active
 
+### AD-008 (active)
+- **Decision**: On `/pokemon/[idOrSlug]`, replace the global `MONDEX` navbar with the dedicated detail header (`< POKÉDEX • #0025`, heart, shiny, `Listen Cry`) while keeping `BottomNav`; compute `2×` type weaknesses from `pokemon.types`; play PokéAPI cry audio with fallback; and show `Coming soon` on the `Moves` tab.
+- **Reason**: User selected the recommended options for all three detail-page decisions (header replacement, tab behavior with `Stats` active showing Base Stats + Pokédex Entry + Evolution Chain, and real weakness calculation + PokéAPI cry audio + `BASE EXP` fallback).
+- **Trade-off**: `BASE EXP` uses a deterministic fallback (`—` or estimated) and `Moves` shows `Coming soon` until move data is synced to PostgreSQL.
+- **Scope**: `apps/web`.
+- **Date**: 2026-12-08
+- **Status**: active
+
+### AD-009 (active)
+- **Decision**: Hide `Navbar` and `BottomNav` on `/auth/*` routes (with the top `MONDEX` logo linking to `/`), open `ComingSoonModal` on `Esqueceu a senha?`, `Trainer Club`, `Google`, and `Apple` actions, and apply the cybernetic gradient-border card style to both `SignInForm` and `SignUpForm`.
+- **Reason**: User selected the recommended options for all three auth layout decisions.
+- **Trade-off**: Social login and password reset show a localized Coming Soon modal until OAuth/reset providers are configured in Better Auth.
+- **Scope**: `apps/web`.
+- **Date**: 2026-12-08
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: pokedex-mvp (`.specs/features/pokedex-mvp`)
