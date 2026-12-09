@@ -114,3 +114,10 @@ Proof: run web | ✓ renders cybernetic login UI with eye toggle and coming soon
 
 **C4** - Login screen at `576x1024` matches `.specs/features/auth-login-redesign/captures/login-mobile.jpg` (AUTHUI-01, AC 1)
 Proof: browser captures/login-mobile.running.png
+
+---
+
+## Handoff
+
+- **Walked:** Visited `/auth/sign-in` at `576x1024` in `pt-BR` locale; confirmed `Navbar` and `BottomNav` are hidden (`nav` count = 0); verified `MONDEX`, `BEM-VINDO, TREINADOR`, `Entrar na sua Conta`, `E-mail`, `Senha` + `Mostrar senha` eye toggle (`password` -> `text`), `Lembrar de mim`, `Esqueceu a senha?`, `ENTRAR`, `Trainer Club`/`Google`/`Apple` (`Em breve` modal), and `Cadastre-se` + legal footer. Saved `captures/login-mobile.running.png`.
+- **Dispatched:** none
