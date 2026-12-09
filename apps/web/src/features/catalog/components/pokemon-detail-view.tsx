@@ -29,7 +29,7 @@ export function PokemonDetailView({
   onToggleTeam,
 }: PokemonDetailViewProps) {
   const team = useTeamContext();
-  const [activeTab, setActiveTab] = useState<DetailTab>('stats');
+  const [activeTab, setActiveTab] = useState<DetailTab>('overview');
   const [shinyMode, setShinyMode] = useState(false);
   const [busy, setBusy] = useState(false);
   const [teamFeedback, setTeamFeedback] = useState<string | null>(null);
@@ -341,7 +341,7 @@ export function PokemonDetailView({
         />
       ) : null}
 
-      {activeTab === 'stats' || activeTab === 'overview' ? (
+      {activeTab === 'overview' ? (
         <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-3.5 shadow-md">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
             {dictionary.detail.pokedexEntryLabel}
@@ -399,9 +399,7 @@ export function PokemonDetailView({
         </section>
       ) : null}
 
-      {activeTab === 'stats' ||
-      activeTab === 'overview' ||
-      activeTab === 'evolution' ? (
+      {activeTab === 'overview' || activeTab === 'evolution' ? (
         <EvolutionTree
           evolutionChain={pokemon.evolutionChain}
           currentPokemonId={pokemon.id}

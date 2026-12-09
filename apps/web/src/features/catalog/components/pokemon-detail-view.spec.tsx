@@ -183,6 +183,9 @@ describe('PokemonDetailView & EvolutionTree', () => {
       );
 
       expect(
+        screen.getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected'),
+      ).toBe('true');
+      expect(
         screen.getByRole('link', { name: 'Back to Pokédex' }).getAttribute('href'),
       ).toBe('/');
       expect(screen.getByText('POKÉDEX • #0025')).toBeTruthy();
@@ -217,12 +220,22 @@ describe('PokemonDetailView & EvolutionTree', () => {
         screen.getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected'),
       ).toBe('true');
       expect(screen.getByText('Base Stats')).toBeTruthy();
+      expect(screen.getByText('EVOLUTION CHAIN')).toBeTruthy();
+
+      fireEvent.click(screen.getByRole('tab', { name: 'Stats' }));
+      expect(
+        screen.getByRole('tab', { name: 'Stats' }).getAttribute('aria-selected'),
+      ).toBe('true');
+      expect(screen.getByText('Base Stats')).toBeTruthy();
+      expect(screen.queryByText('EVOLUTION CHAIN')).toBeNull();
+      expect(screen.queryByText('Ground (2×)')).toBeNull();
 
       fireEvent.click(screen.getByRole('tab', { name: 'Evolution' }));
       expect(
         screen.getByRole('tab', { name: 'Evolution' }).getAttribute('aria-selected'),
       ).toBe('true');
       expect(screen.getByText('EVOLUTION CHAIN')).toBeTruthy();
+      expect(screen.queryByText('Base Stats')).toBeNull();
 
       fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
       expect(screen.getByText('Coming soon')).toBeTruthy();
