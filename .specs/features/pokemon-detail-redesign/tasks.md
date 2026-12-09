@@ -112,9 +112,9 @@ T3 -> T4 -> T5
 **Depends on**: T3
 **Requirement**: DET-02
 **Done when**:
-- [ ] `EvolutionTree` highlights `currentPokemonId`, links synced nodes to `/pokemon/[slug]`, and marks unsynced nodes with `unsyncedBadge`
-- [ ] `pokemon-detail-view.spec.tsx` passes
-- [ ] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
+- [x] `EvolutionTree` highlights `currentPokemonId`, links synced nodes to `/pokemon/[slug]`, and marks unsynced nodes with `unsyncedBadge`
+- [x] `pokemon-detail-view.spec.tsx` passes
+- [x] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
 
 **Tests**: unit
 **Gate**: quick

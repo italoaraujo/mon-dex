@@ -37,32 +37,34 @@ function SyncedEvolutionNode({
     <Link
       href={`/pokemon/${node.slug}`}
       aria-current={isCurrent ? 'page' : undefined}
-      className={`flex min-w-[144px] flex-col items-center rounded-2xl border p-3 text-center transition ${
+      className={`flex shrink-0 items-center gap-2 rounded-xl border px-2.5 py-2 transition ${
         isCurrent
-          ? 'border-red-500 bg-red-50/70 ring-2 ring-red-200 dark:bg-red-950/40 dark:ring-red-900/60'
-          : 'border-slate-200 bg-white hover:border-red-300 hover:shadow-sm dark:border-slate-700 dark:bg-slate-950/70 dark:hover:border-red-500'
+          ? 'border-amber-400/80 bg-amber-950/30 shadow-[0_0_12px_rgba(251,191,36,0.2)]'
+          : 'border-slate-700/80 bg-[#0d121d] hover:border-cyan-400/70'
       }`}
     >
-      <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
-        {formatPokedexNumber(node.speciesId)}
-      </span>
       {node.spriteUrl ? (
         <Image
           unoptimized
           src={node.spriteUrl}
           alt={node.name}
-          width={64}
-          height={64}
-          className="my-2 h-16 w-16 object-contain"
+          width={40}
+          height={40}
+          className="h-10 w-10 shrink-0 object-contain"
         />
       ) : (
-        <div className="my-2 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[10px] font-bold text-slate-400">
           ?
         </div>
       )}
-      <span className="text-sm font-bold capitalize text-slate-900 dark:text-slate-100">
-        {node.name}
-      </span>
+      <div className="min-w-0 text-left leading-tight">
+        <span className="block font-mono text-[10px] font-semibold text-slate-400">
+          {formatPokedexNumber(node.speciesId)}
+        </span>
+        <span className="block truncate text-xs font-bold capitalize text-white">
+          {node.name}
+        </span>
+      </div>
     </Link>
   );
 }
@@ -77,20 +79,33 @@ function UnsyncedEvolutionNode({
   return (
     <div
       data-testid={`unsynced-evolution-${node.speciesId}`}
-      className="flex min-w-[144px] flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-slate-100/80 p-3 text-center opacity-85 dark:border-slate-700 dark:bg-slate-800/60"
+      className="flex shrink-0 items-center gap-2 rounded-xl border border-dashed border-slate-700/80 bg-[#0d121d]/70 px-2.5 py-2 opacity-85"
     >
-      <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
-        {formatPokedexNumber(node.speciesId)}
-      </span>
-      <div className="my-2 flex h-16 w-16 items-center justify-center rounded-full bg-slate-200 text-xs font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-        {formatPokedexNumber(node.speciesId)}
+      {node.spriteUrl ? (
+        <Image
+          unoptimized
+          src={node.spriteUrl}
+          alt={node.name}
+          width={40}
+          height={40}
+          className="h-10 w-10 shrink-0 object-contain opacity-75"
+        />
+      ) : (
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[10px] font-bold text-slate-400">
+          {formatPokedexNumber(node.speciesId)}
+        </div>
+      )}
+      <div className="min-w-0 text-left leading-tight">
+        <span className="block font-mono text-[10px] font-semibold text-slate-400">
+          {formatPokedexNumber(node.speciesId)}
+        </span>
+        <span className="block truncate text-xs font-semibold capitalize text-slate-200">
+          {node.name}
+        </span>
+        <span className="mt-0.5 inline-block rounded-full bg-amber-950/70 px-1.5 py-0.5 text-[9px] font-semibold text-amber-300">
+          {dictionary.detail.unsyncedBadge}
+        </span>
       </div>
-      <span className="text-sm font-semibold capitalize text-slate-700 dark:text-slate-200">
-        {node.name}
-      </span>
-      <span className="mt-1.5 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
-        {dictionary.detail.unsyncedBadge}
-      </span>
     </div>
   );
 }
@@ -107,7 +122,7 @@ function EvolutionBranch({
   const isCurrent = node.speciesId === currentPokemonId;
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex items-center gap-2">
       {node.isSynced ? (
         <SyncedEvolutionNode node={node} isCurrent={isCurrent} />
       ) : (
@@ -115,18 +130,20 @@ function EvolutionBranch({
       )}
 
       {node.evolvesTo.length > 0 ? (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {node.evolvesTo.map((child) => {
             const condition = formatConditionLabel(child, dictionary);
             return (
               <div
                 key={child.speciesId}
-                className="flex flex-wrap items-center gap-3"
+                className="flex items-center gap-2"
               >
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  <span aria-hidden="true">-&gt;</span>
+                <div className="flex shrink-0 flex-col items-center text-center text-[10px] leading-tight text-slate-400">
+                  <span aria-hidden="true" className="text-xs text-slate-300">
+                    →
+                  </span>
                   {condition ? (
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 capitalize text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    <span className="max-w-[72px] truncate capitalize">
                       {condition}
                     </span>
                   ) : null}
@@ -155,26 +172,26 @@ export function EvolutionTree({
   );
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="mb-4 text-lg font-bold text-slate-900 dark:text-slate-100">
-        {dictionary.detail.evolutionHeading}
+    <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-4 shadow-md">
+      <h2 className="mb-3 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
+        {dictionary.detail.evolutionChainHeading}
       </h2>
 
       {evolutionChain ? (
-        <div className="space-y-3 overflow-x-auto pb-1">
+        <div className="no-scrollbar space-y-2 overflow-x-auto pb-1">
           <EvolutionBranch
             node={evolutionChain}
             currentPokemonId={currentPokemonId}
             dictionary={dictionary}
           />
           {!hasBranches ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-400">
               {dictionary.detail.noEvolution}
             </p>
           ) : null}
         </div>
       ) : (
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-xs text-slate-400">
           {dictionary.detail.noEvolution}
         </p>
       )}
