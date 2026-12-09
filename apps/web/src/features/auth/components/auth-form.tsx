@@ -123,43 +123,43 @@ function AuthCardShell({
     <>
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-sm flex-col items-center justify-between py-4">
         <div className="w-full space-y-5">
-          <div className="flex justify-start">
-            <Link
-              href="/"
-              aria-label={dictionary.detail.backToCatalog}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-700/80 bg-[#121826] text-slate-200 transition hover:border-cyan-400 hover:text-white"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.2}
-                className="h-4 w-4"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m15 18-6-6 6-6"
-                />
-              </svg>
-            </Link>
-          </div>
-
           <div className="text-center">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 text-2xl font-extrabold uppercase tracking-wider text-white"
-            >
-              <span
-                aria-hidden="true"
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-cyan-400 bg-gradient-to-b from-rose-500 via-rose-500 to-slate-900 shadow-[0_0_16px_rgba(34,211,238,0.5)]"
+            <div className="relative flex items-center justify-center">
+              <Link
+                href="/"
+                aria-label={dictionary.detail.backToCatalog}
+                className="absolute left-0 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-700/80 bg-[#121826] text-slate-200 transition hover:border-cyan-400 hover:text-white"
               >
-                <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-cyan-300/90" />
-                <span className="relative h-2.5 w-2.5 rounded-full border-2 border-cyan-300 bg-[#0b0f17]" />
-              </span>
-              <span>MONDEX</span>
-            </Link>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                  className="h-4 w-4"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m15 18-6-6 6-6"
+                  />
+                </svg>
+              </Link>
+
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2.5 text-2xl font-extrabold uppercase tracking-wider text-white"
+              >
+                <span
+                  aria-hidden="true"
+                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-cyan-400 bg-gradient-to-b from-rose-500 via-rose-500 to-slate-900 shadow-[0_0_16px_rgba(34,211,238,0.5)]"
+                >
+                  <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-cyan-300/90" />
+                  <span className="relative h-2.5 w-2.5 rounded-full border-2 border-cyan-300 bg-[#0b0f17]" />
+                </span>
+                <span>MONDEX</span>
+              </Link>
+            </div>
 
             <h1 className="mt-4 text-base font-extrabold uppercase tracking-wider text-white">
               {isSignUp
