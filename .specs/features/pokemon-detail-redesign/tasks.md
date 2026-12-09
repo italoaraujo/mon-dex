@@ -148,3 +148,10 @@ Proof: run web | ✓ renders cybernetic detail layout with hero, tabs, 6 rainbow
 
 **C4** - Detail screen at `576x1024` matches `.specs/features/pokemon-detail-redesign/captures/detail-mobile.jpg` (DET-01, AC 1)
 Proof: browser captures/detail-mobile.running.png
+
+---
+
+## Handoff
+
+- **Walked:** Visited `/pokemon/pikachu` at `576x1024` (stub API on `127.0.0.1:3303` + Next.js on `127.0.0.1:3302`) in `EN` locale; confirmed global `MONDEX` navbar is hidden while `BottomNav` stays mounted; verified `< POKÉDEX • #0025`, `#0025 • Pikachu` hero card with `HEIGHT: 0.4 m`, `WEIGHT: 6.0 kg`, `BASE EXP: —`, `Stats` tab active with 6 rainbow bars (`Total: 320`), `POKÉDEX ENTRY` (`ABILITIES` + `GROUND (2×)`), `EVOLUTION CHAIN`, `Moves` tab (`Coming soon`), and `Shiny` toggle (`aria-pressed="true"`). Saved `captures/detail-mobile.running.png`.
+- **Dispatched:** none
