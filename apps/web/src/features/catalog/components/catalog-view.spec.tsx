@@ -210,7 +210,7 @@ describe('CatalogView (Grid, Search, Type Filter & Pagination)', () => {
   it('renders MonDex redesign with Dex banner, Featured card stats, 2-col browse cards, and heart team toggle', () => {
     const togglePokemon = jest.fn().mockResolvedValue({ ok: true });
 
-    render(
+    const { container } = render(
       <TeamContext.Provider
         value={{
           ...DEFAULT_TEAM_CONTEXT,
@@ -238,25 +238,84 @@ describe('CatalogView (Grid, Search, Type Filter & Pagination)', () => {
     expect(screen.getByText('#0006 • Charizard')).toBeTruthy();
     expect(screen.getByText('CAPTURADO ✓')).toBeTruthy();
     expect(screen.getByText('534')).toBeTruthy();
+
+    // 6 stat bars on Featured card
+    const statsList = screen.getByRole('list', { name: 'Atributos Base' });
+    expect(statsList.querySelectorAll('li').length).toBe(6);
+    expect(screen.getByText('ATQ. ESP')).toBeTruthy();
+    expect(screen.getByText('DEF. ESP')).toBeTruthy();
+    expect(screen.getByText('109')).toBeTruthy();
+    expect(screen.getByText('85')).toBeTruthy();
+
+    // 2-col Browse grid + 2 key stats per card
+    const browseGrid = container.querySelector('ul.grid-cols-2');
+    expect(browseGrid).toBeTruthy();
     expect(screen.getByText('EXPLORAR POKÉMON')).toBeTruthy();
     expect(
       screen.getByRole('link', { name: /Ver Todos/ }).getAttribute('href'),
     ).toBe('/');
+    expect(screen.getByText('45')).toBeTruthy();
+    expect(screen.getByText('49')).toBeTruthy();
 
+    // SCAN & Voice Search modals
     fireEvent.click(screen.getByRole('button', { name: 'SCAN' }));
     expect(screen.getByRole('dialog')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
     expect(screen.queryByRole('dialog')).toBeNull();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Busca por voz' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    // Shiny toggle applies visual indicator on cards
     const shinyBtn = screen.getByRole('button', { name: /Shiny/ });
     expect(shinyBtn.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(shinyBtn);
     expect(shinyBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByText('✨').length).toBeGreaterThan(1);
 
     const addButtons = screen.getAllByRole('button', {
       name: 'Adicionar ao time',
     });
     fireEvent.click(addButtons[1]);
     expect(togglePokemon).toHaveBeenCalledWith(CHARIZARD);
+  });
+
+  it('shows team-full alert when slotCount reaches 6 and retry link on loadError', () => {
+    render(
+      <TeamContext.Provider
+        value={{
+          ...DEFAULT_TEAM_CONTEXT,
+          slotCount: 6,
+          maxSlots: 6,
+          isInTeam: () => false,
+        }}
+      >
+        <CatalogView
+          catalog={SAMPLE_CATALOG}
+          types={SAMPLE_TYPES}
+          dictionary={ptBrDictionary}
+        />
+      </TeamContext.Provider>,
+    );
+
+    const addButtons = screen.getAllByRole('button', {
+      name: 'Adicionar ao time',
+    });
+    fireEvent.click(addButtons[0]);
+    expect(screen.getByRole('alert').textContent).toContain('6 Pokémon');
+
+    render(
+      <CatalogView
+        catalog={null}
+        types={SAMPLE_TYPES}
+        dictionary={ptBrDictionary}
+        loadError={true}
+      />,
+    );
+    expect(
+      screen.getByRole('link', { name: 'Tentar novamente' }).getAttribute('href'),
+    ).toBe('/');
   });
 });

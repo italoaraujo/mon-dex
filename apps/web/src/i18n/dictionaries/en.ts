@@ -55,6 +55,7 @@ export const enDictionary: AppDictionary = {
     errorTitle: 'Catalog temporarily unavailable',
     errorDescription:
       'Unable to load the Pokédex catalog right now. Please try again shortly.',
+    retry: 'Try again',
     previousPage: 'Previous',
     nextPage: 'Next',
     pageIndicator: 'Page {page} of {totalPages}',

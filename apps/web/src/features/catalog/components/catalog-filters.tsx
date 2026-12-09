@@ -141,10 +141,10 @@ export function CatalogFilters({
     <>
       <section className="space-y-3">
         <div className="flex items-center gap-2">
-          <form onSubmit={handleSubmit} className="relative flex-1">
+          <form onSubmit={handleSubmit} className="relative flex-1 min-w-0">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -165,7 +165,7 @@ export function CatalogFilters({
               value={searchValue}
               onChange={(event) => setSearchValue(event.target.value)}
               placeholder={dictionary.catalog.searchPlaceholder}
-              className="w-full rounded-xl border border-slate-700/80 bg-[#121826] py-2.5 pl-9 pr-16 text-xs text-slate-100 placeholder:text-slate-400 focus:border-cyan-400 sm:text-sm"
+              className="w-full rounded-xl border border-slate-700/80 bg-[#121826] py-2.5 pl-8 pr-8 text-[11px] text-slate-100 placeholder:text-slate-400 focus:border-cyan-400 sm:pl-9 sm:pr-12 sm:text-sm"
             />
 
             <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
@@ -209,7 +209,7 @@ export function CatalogFilters({
           <button
             type="button"
             onClick={() => setComingSoonFeature(dictionary.catalog.scanButton)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#121826] px-3 py-2.5 text-xs font-bold tracking-wider text-slate-100 transition hover:border-cyan-400/70 hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-700/80 bg-[#121826] px-2.5 py-2.5 text-[11px] font-bold tracking-wider text-slate-100 transition hover:border-cyan-400/70 hover:text-white sm:gap-1.5 sm:px-3 sm:text-xs"
           >
             <svg
               aria-hidden="true"

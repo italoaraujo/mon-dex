@@ -50,6 +50,7 @@ export interface AppDictionary {
     resetFilters: string;
     errorTitle: string;
     errorDescription: string;
+    retry: string;
     previousPage: string;
     nextPage: string;
     pageIndicator: string;

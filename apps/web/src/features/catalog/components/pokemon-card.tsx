@@ -109,39 +109,30 @@ export function PokemonCard({
 
       <Link
         href={`/pokemon/${pokemon.slug}`}
-        className="group mt-0.5 flex items-end justify-between gap-1"
+        className="group relative mt-0.5 block min-h-[74px]"
       >
-        <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="truncate text-[13px] font-bold capitalize text-white group-hover:text-cyan-300 sm:text-base">
+        <div className="relative z-10 pr-12 sm:pr-20">
+          <h3 className="text-[13px] font-bold capitalize leading-tight text-white group-hover:text-cyan-300 sm:text-base">
             {pokemon.name}
           </h3>
 
-          <ul className="flex flex-wrap gap-1" aria-label={pokemon.name}>
+          <ul className="mt-1 flex flex-wrap gap-1" aria-label={pokemon.name}>
             <li
-              className={`inline-block max-w-full truncate rounded-full border px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide sm:px-2 sm:text-[9px] ${primaryTheme.badge}`}
+              className={`inline-block rounded-full border px-1.5 py-0.5 text-[7.5px] font-bold uppercase tracking-wide sm:px-2 sm:text-[9px] ${primaryTheme.badge}`}
             >
               {pokemon.types.map((t) => t.name).join(' • ')}
             </li>
           </ul>
-
-          {pokemon.stats && secondaryStat ? (
-            <p className="pt-0.5 font-mono text-[9.5px] font-medium text-slate-300 sm:text-[10px]">
-              {dictionary.catalog.statShort.hp}{' '}
-              <span className="font-bold text-white">{pokemon.stats.hp}</span> •{' '}
-              {secondaryStat.label}{' '}
-              <span className="font-bold text-white">{secondaryStat.value}</span>
-            </p>
-          ) : null}
         </div>
 
-        <div className="relative flex h-16 w-16 shrink-0 items-center justify-center sm:h-24 sm:w-24">
+        <div className="pointer-events-none absolute bottom-0 right-0 flex h-14 w-14 items-center justify-center sm:h-20 sm:w-20">
           <Image
             unoptimized
             src={imageSrc}
             alt={pokemon.name}
-            width={96}
-            height={96}
-            className={`h-16 w-16 object-contain transition group-hover:scale-105 sm:h-24 sm:w-24 ${
+            width={80}
+            height={80}
+            className={`h-14 w-14 object-contain transition group-hover:scale-105 sm:h-20 sm:w-20 ${
               shinyMode ? 'hue-rotate-15 saturate-150' : ''
             }`}
           />
@@ -151,6 +142,15 @@ export function PokemonCard({
             </span>
           ) : null}
         </div>
+
+        {pokemon.stats && secondaryStat ? (
+          <p className="relative z-10 mt-2.5 whitespace-nowrap font-mono text-[9.5px] font-medium text-slate-300 sm:text-[10px]">
+            {dictionary.catalog.statShort.hp}{' '}
+            <span className="font-bold text-white">{pokemon.stats.hp}</span> •{' '}
+            {secondaryStat.label}{' '}
+            <span className="font-bold text-white">{secondaryStat.value}</span>
+          </p>
+        ) : null}
       </Link>
 
       {feedback ? (

@@ -77,6 +77,12 @@ export function CatalogView({
           <p className="mt-2 text-sm text-slate-300">
             {dictionary.catalog.errorDescription}
           </p>
+          <Link
+            href="/"
+            className="mt-5 inline-flex rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+          >
+            {dictionary.catalog.retry}
+          </Link>
         </section>
       ) : catalog.items.length === 0 ? (
         <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-10 text-center">

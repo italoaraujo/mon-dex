@@ -55,6 +55,7 @@ export const ptBrDictionary: AppDictionary = {
     errorTitle: 'Catálogo temporariamente indisponível',
     errorDescription:
       'Não foi possível carregar o catálogo agora. Tente novamente em instantes.',
+    retry: 'Tentar novamente',
     previousPage: 'Anterior',
     nextPage: 'Próxima',
     pageIndicator: 'Página {page} de {totalPages}',

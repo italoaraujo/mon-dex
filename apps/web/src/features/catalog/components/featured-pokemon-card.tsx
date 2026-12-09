@@ -165,15 +165,6 @@ export function FeaturedPokemonCard({
               })}
             </ul>
 
-            <p className="whitespace-nowrap pt-0.5 text-[11px] text-slate-400">
-              {dictionary.catalog.baseStatTotal}:{' '}
-              <span className="font-semibold text-slate-200">{stats.total}</span>{' '}
-              • {dictionary.catalog.evolutionLabel}:{' '}
-              <span className="font-semibold text-slate-200">
-                {dictionary.catalog.evolutionLevelValue}
-              </span>
-            </p>
-
             {feedback ? (
               <p role="alert" className="text-[11px] font-medium text-rose-400">
                 {feedback}
@@ -204,6 +195,15 @@ export function FeaturedPokemonCard({
             </div>
           </Link>
         </div>
+
+        <p className="mt-2 whitespace-nowrap text-[11px] text-slate-400">
+          {dictionary.catalog.baseStatTotal}:{' '}
+          <span className="font-semibold text-slate-200">{stats.total}</span>{' '}
+          • {dictionary.catalog.evolutionLabel}:{' '}
+          <span className="font-semibold text-slate-200">
+            {dictionary.catalog.evolutionLevelValue}
+          </span>
+        </p>
       </article>
     </section>
   );
