@@ -8,6 +8,7 @@ import type { AppDictionary } from '../../../i18n/dictionaries/types';
 import { useTeamContext } from '../../team/team-context';
 import {
   formatPokedexNumber,
+  getTypeIcon,
   getTypeTheme,
   getTypeWeaknesses,
 } from '../type-theme';
@@ -95,8 +96,8 @@ export function PokemonDetailView({
   ];
 
   return (
-    <div className="space-y-4">
-      <header className="flex items-center justify-between gap-2 py-1">
+    <div className="space-y-2.5">
+      <header className="flex items-center justify-between gap-2 py-0.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <Link
             href="/"
@@ -192,34 +193,29 @@ export function PokemonDetailView({
 
       <section className="rounded-2xl bg-gradient-to-br from-amber-400/75 via-emerald-400/40 to-cyan-400/75 p-[1.5px] shadow-[0_0_24px_rgba(34,211,238,0.12)]">
         <div
-          className={`relative overflow-hidden rounded-[15px] bg-gradient-to-br p-4 ${primaryTheme.cardBg}`}
+          className={`relative overflow-hidden rounded-[15px] bg-gradient-to-br p-3.5 ${primaryTheme.cardBg}`}
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-24 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-white/[0.02]"
+            className="pointer-events-none absolute left-1/2 top-16 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-white/[0.02]"
           />
 
-          <div className="relative flex h-44 items-center justify-center">
+          <div className="relative flex h-32 items-center justify-center">
             <Image
               unoptimized
               src={artworkSrc}
               alt={pokemon.name}
-              width={176}
-              height={176}
-              className={`h-40 w-40 object-contain drop-shadow-[0_0_24px_rgba(250,204,21,0.32)] transition ${
+              width={144}
+              height={144}
+              className={`h-32 w-32 object-contain drop-shadow-[0_0_24px_rgba(250,204,21,0.32)] transition ${
                 shinyMode ? 'hue-rotate-15 saturate-150' : ''
               }`}
             />
-            {shinyMode ? (
-              <span className="absolute right-2 top-2 rounded-full border border-amber-400/60 bg-amber-950/80 px-2 py-0.5 text-[10px] font-bold text-amber-200">
-                ✨
-              </span>
-            ) : null}
           </div>
 
           <div className="mt-1 flex items-start justify-between gap-2">
             <div>
-              <h1 className="text-2xl font-extrabold capitalize tracking-tight text-white">
+              <h1 className="text-xl font-extrabold capitalize tracking-tight text-white sm:text-2xl">
                 {paddedId} • {pokemon.name}
               </h1>
               {pokemon.genus ? (
@@ -234,7 +230,7 @@ export function PokemonDetailView({
               disabled={busy}
               aria-label={dictionary.team.addToTeam}
               onClick={handleHeartClick}
-              className="mt-1 rounded-full p-1 text-lg leading-none transition hover:bg-white/10"
+              className="mt-0.5 rounded-full p-1 text-lg leading-none transition hover:bg-white/10"
             >
               <span
                 aria-hidden="true"
@@ -245,7 +241,7 @@ export function PokemonDetailView({
             </button>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <div className="mt-2 flex flex-wrap items-center gap-2">
             {pokemon.types.map((badge) => {
               const badgeTheme = getTypeTheme(badge.slug);
               return (
@@ -253,7 +249,7 @@ export function PokemonDetailView({
                   key={badge.slug}
                   className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${badgeTheme.badge}`}
                 >
-                  ⚡ {badge.name}
+                  {getTypeIcon(badge.slug)} {badge.name}
                 </span>
               );
             })}
@@ -346,16 +342,16 @@ export function PokemonDetailView({
       ) : null}
 
       {activeTab === 'stats' || activeTab === 'overview' ? (
-        <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-4 shadow-md">
+        <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-3.5 shadow-md">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
             {dictionary.detail.pokedexEntryLabel}
           </h2>
 
-          <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
             {resolvedFlavor}
           </p>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 border-t border-slate-800 pt-3 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-800 pt-2.5">
             <div>
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 {dictionary.detail.abilitiesHeading}

@@ -166,27 +166,82 @@ describe('PokemonDetailView & EvolutionTree', () => {
   });
 
   it('renders cybernetic detail layout with hero, tabs, 6 rainbow stats, abilities, weakness, and evolution chain', () => {
+    const mockPlay = jest.fn().mockResolvedValue(undefined);
+    const mockAudio = jest.fn().mockImplementation(() => ({ play: mockPlay }));
+    const originalAudio = global.Audio;
+    (global as unknown as { Audio: typeof Audio }).Audio =
+      mockAudio as unknown as typeof Audio;
+    const onToggleTeam = jest.fn();
+
+    try {
+      render(
+        <PokemonDetailView
+          pokemon={PIKACHU_DETAIL}
+          dictionary={enDictionary}
+          onToggleTeam={onToggleTeam}
+        />,
+      );
+
+      expect(
+        screen.getByRole('link', { name: 'Back to Pokédex' }).getAttribute('href'),
+      ).toBe('/');
+      expect(screen.getByText('POKÉDEX • #0025')).toBeTruthy();
+      expect(
+        screen.getByRole('heading', { level: 1, name: '#0025 • Pikachu' }),
+      ).toBeTruthy();
+      expect(screen.getByText('CAUGHT ✓')).toBeTruthy();
+      expect(screen.getByText('Listen Cry')).toBeTruthy();
+      expect(screen.getByText('Ground (2×)')).toBeTruthy();
+      expect(screen.getAllByRole('progressbar')).toHaveLength(6);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Listen Cry' }));
+      expect(mockAudio).toHaveBeenCalledWith(
+        'https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/25.ogg',
+      );
+      expect(mockPlay).toHaveBeenCalledTimes(1);
+
+      const shinyBtn = screen.getByRole('button', { name: 'Shiny' });
+      const heroImg = screen.getAllByAltText('Pikachu')[0];
+      expect(shinyBtn.getAttribute('aria-pressed')).toBe('false');
+      expect(heroImg.className).not.toContain('hue-rotate-15');
+      fireEvent.click(shinyBtn);
+      expect(shinyBtn.getAttribute('aria-pressed')).toBe('true');
+      expect(heroImg.className).toContain('hue-rotate-15');
+
+      const heartButtons = screen.getAllByRole('button', { name: 'Add to team' });
+      fireEvent.click(heartButtons[0]);
+      expect(onToggleTeam).toHaveBeenCalledTimes(1);
+
+      fireEvent.click(screen.getByRole('tab', { name: 'Overview' }));
+      expect(
+        screen.getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected'),
+      ).toBe('true');
+      expect(screen.getByText('Base Stats')).toBeTruthy();
+
+      fireEvent.click(screen.getByRole('tab', { name: 'Evolution' }));
+      expect(
+        screen.getByRole('tab', { name: 'Evolution' }).getAttribute('aria-selected'),
+      ).toBe('true');
+      expect(screen.getByText('EVOLUTION CHAIN')).toBeTruthy();
+
+      fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
+      expect(screen.getByText('Coming soon')).toBeTruthy();
+    } finally {
+      (global as unknown as { Audio: typeof Audio }).Audio = originalAudio;
+    }
+
     render(
-      <PokemonDetailView pokemon={PIKACHU_DETAIL} dictionary={enDictionary} />,
+      <PokemonDetailView
+        pokemon={{
+          ...PIKACHU_DETAIL,
+          id: 9,
+          slug: 'blastoise',
+          name: 'Blastoise',
+          types: [{ slug: 'water', name: 'Water' }],
+        }}
+        dictionary={enDictionary}
+      />,
     );
-
-    expect(screen.getByText('POKÉDEX • #0025')).toBeTruthy();
-    expect(
-      screen.getByRole('heading', { level: 1, name: '#0025 • Pikachu' }),
-    ).toBeTruthy();
-    expect(screen.getByText('CAUGHT ✓')).toBeTruthy();
-    expect(screen.getByText('Listen Cry')).toBeTruthy();
-    expect(screen.getByText('Ground (2×)')).toBeTruthy();
-    expect(screen.getAllByRole('progressbar')).toHaveLength(6);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Listen Cry' }));
-
-    const shinyBtn = screen.getByRole('button', { name: 'Shiny' });
-    expect(shinyBtn.getAttribute('aria-pressed')).toBe('false');
-    fireEvent.click(shinyBtn);
-    expect(shinyBtn.getAttribute('aria-pressed')).toBe('true');
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Moves' }));
-    expect(screen.getByText('Coming soon')).toBeTruthy();
+    expect(screen.getByText('💧 Water')).toBeTruthy();
   });
 });

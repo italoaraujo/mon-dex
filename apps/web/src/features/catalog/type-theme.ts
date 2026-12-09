@@ -148,6 +148,32 @@ export function getTypeTheme(typeSlug: string | undefined): PokemonTypeTheme {
   return (TYPE_THEMES as Record<string, PokemonTypeTheme>)[typeSlug] ?? DEFAULT_THEME;
 }
 
+const TYPE_ICONS: Record<string, string> = {
+  fire: '🔥',
+  water: '💧',
+  electric: '⚡',
+  grass: '🌿',
+  ghost: '👻',
+  dark: '🌙',
+  dragon: '🐉',
+  ice: '❄️',
+  fighting: '🥊',
+  poison: '☠️',
+  ground: '⛰️',
+  flying: '🪽',
+  psychic: '🔮',
+  bug: '🐛',
+  rock: '🪨',
+  steel: '⚙️',
+  fairy: '✨',
+  normal: '⭐',
+};
+
+export function getTypeIcon(typeSlug: string | undefined): string {
+  if (!typeSlug) return '•';
+  return TYPE_ICONS[typeSlug] ?? '•';
+}
+
 const DEFENSIVE_WEAKNESSES: Record<PokemonTypeSlug, Partial<Record<PokemonTypeSlug, number>>> = {
   normal: { fighting: 2, ghost: 0 },
   fire: { water: 2, ground: 2, rock: 2, fire: 0.5, grass: 0.5, ice: 0.5, bug: 0.5, steel: 0.5, fairy: 0.5 },

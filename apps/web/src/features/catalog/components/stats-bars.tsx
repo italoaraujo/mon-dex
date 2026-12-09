@@ -58,8 +58,8 @@ export function StatsBars({
   ];
 
   return (
-    <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-4 shadow-md">
-      <div className="mb-3.5 flex items-center justify-between">
+    <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-3.5 shadow-md">
+      <div className="mb-2.5 flex items-center justify-between">
         <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
           {dictionary.detail.statsHeading}
         </h2>
@@ -68,7 +68,7 @@ export function StatsBars({
         </span>
       </div>
 
-      <dl className="space-y-2.5">
+      <dl className="space-y-1.5">
         {rows.map((row) => {
           const widthPercent = Math.min(
             100,

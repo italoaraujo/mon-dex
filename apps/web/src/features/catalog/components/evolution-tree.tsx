@@ -172,8 +172,8 @@ export function EvolutionTree({
   );
 
   return (
-    <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-4 shadow-md">
-      <h2 className="mb-3 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
+    <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-3 shadow-md">
+      <h2 className="mb-2 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
         {dictionary.detail.evolutionChainHeading}
       </h2>
 
