@@ -153,30 +153,86 @@ describe('AuthForm (Sign-In & Sign-Up)', () => {
     });
   });
 
-  it('renders cybernetic login UI with eye toggle and coming soon modal for social/reset controls', () => {
-    render(<SignInForm dictionary={ptBrDictionary} />);
+  it('renders cybernetic login UI with eye toggle and coming soon modal for social/reset controls', async () => {
+    let resolvePending!: (user: AuthenticatedUserDto) => void;
+    const pendingAuthApi: AuthClientPort = {
+      signInWithEmail: jest.fn(
+        () =>
+          new Promise<AuthenticatedUserDto>((resolve) => {
+            resolvePending = resolve;
+          }),
+      ),
+      signUpWithEmail: jest.fn(),
+    };
 
-    expect(screen.getByText('MONDEX')).toBeTruthy();
+    const { unmount } = render(
+      <SignInForm dictionary={ptBrDictionary} authApi={pendingAuthApi} />,
+    );
+
+    expect(
+      screen.getByRole('link', { name: 'MONDEX' }).getAttribute('href'),
+    ).toBe('/');
     expect(screen.getByText('BEM-VINDO, TREINADOR')).toBeTruthy();
+    expect(
+      screen.getByText(
+        'Entre com sua conta para sincronizar seus dados entre dispositivos',
+      ),
+    ).toBeTruthy();
     expect(screen.getByText('Entrar na sua Conta')).toBeTruthy();
     expect(screen.getByLabelText('Lembrar de mim')).toBeTruthy();
+    expect(
+      screen.getByText(
+        'Pokémon e marcas relacionadas são propriedade da Nintendo / The Pokémon Company.',
+      ),
+    ).toBeTruthy();
 
     const passwordInput = screen.getByLabelText('Senha') as HTMLInputElement;
     expect(passwordInput.type).toBe('password');
     fireEvent.click(screen.getByRole('button', { name: 'Mostrar senha' }));
     expect(passwordInput.type).toBe('text');
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar senha' }));
+    expect(passwordInput.type).toBe('password');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Google' }));
-    expect(screen.getByRole('dialog')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Esqueceu a senha?' }));
-    expect(screen.getByRole('dialog')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    for (const label of [
+      'Trainer Club',
+      'Google',
+      'Apple',
+      'Esqueceu a senha?',
+    ]) {
+      fireEvent.click(screen.getByRole('button', { name: label }));
+      expect(screen.getByRole('dialog')).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+      expect(screen.queryByRole('dialog')).toBeNull();
+    }
 
     expect(
       screen.getByRole('link', { name: 'Cadastre-se' }).getAttribute('href'),
     ).toBe('/auth/sign-up');
+
+    fireEvent.change(screen.getByLabelText('E-mail'), {
+      target: { value: 'ash@pallet.town' },
+    });
+    fireEvent.change(passwordInput, {
+      target: { value: 'PikachuPassword123!' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+
+    await waitFor(() => {
+      const submittingBtn = screen.getByRole('button', {
+        name: 'Autenticando...',
+      });
+      expect(submittingBtn.hasAttribute('disabled')).toBe(true);
+    });
+
+    await act(async () => {
+      resolvePending({ id: 'u1', email: 'ash@pallet.town', name: 'Ash' });
+    });
+
+    unmount();
+
+    render(<SignUpForm dictionary={ptBrDictionary} />);
+    expect(
+      screen.getByRole('link', { name: 'Entrar' }).getAttribute('href'),
+    ).toBe('/auth/sign-in');
   });
 });

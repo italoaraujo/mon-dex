@@ -388,10 +388,16 @@ function AuthCardShell({
                   }
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#121826] px-2 py-2 text-[11px] font-semibold text-slate-100 transition hover:border-cyan-400/60"
                 >
-                  <span
+                  <svg
                     aria-hidden="true"
-                    className="inline-block h-3.5 w-3.5 rounded-full border border-rose-400 bg-gradient-to-b from-rose-500 to-white"
-                  />
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#1e293b" stroke="#e2e8f0" strokeWidth="1.5" />
+                    <path d="M2.5 12a9.5 9.5 0 0 1 19 0Z" fill="#ef4444" />
+                    <path d="M2.5 12h19" stroke="#0f172a" strokeWidth="2.2" />
+                    <circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#0f172a" strokeWidth="1.6" />
+                  </svg>
                   <span className="truncate">
                     {dictionary.auth.socialTrainerClub}
                   </span>
@@ -404,9 +410,28 @@ function AuthCardShell({
                   }
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#121826] px-2 py-2 text-[11px] font-semibold text-slate-100 transition hover:border-cyan-400/60"
                 >
-                  <span aria-hidden="true" className="font-bold text-amber-300">
-                    G
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0"
+                  >
+                    <path
+                      fill="#4285F4"
+                      d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.8 19.8 8.1 22 12 22Z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M6.4 13.8c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8V7.6H3.1C2.4 9 2 10.5 2 12s.4 3 1.1 4.4l3.3-2.6Z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 6.1c1.5 0 2.8.5 3.9 1.5l2.9-2.9C17 3.1 14.7 2 12 2 8.1 2 4.8 4.2 3.1 7.6l3.3 2.6c.8-2.3 3-4.1 5.6-4.1Z"
+                    />
+                  </svg>
                   <span>{dictionary.auth.socialGoogle}</span>
                 </button>
 
@@ -417,7 +442,14 @@ function AuthCardShell({
                   }
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#121826] px-2 py-2 text-[11px] font-semibold text-slate-100 transition hover:border-cyan-400/60"
                 >
-                  <span aria-hidden="true"></span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-4 w-4 shrink-0 text-white"
+                  >
+                    <path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3.5ZM14.3 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z" />
+                  </svg>
                   <span>{dictionary.auth.socialApple}</span>
                 </button>
               </div>
