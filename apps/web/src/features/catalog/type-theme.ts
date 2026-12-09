@@ -148,6 +148,52 @@ export function getTypeTheme(typeSlug: string | undefined): PokemonTypeTheme {
   return (TYPE_THEMES as Record<string, PokemonTypeTheme>)[typeSlug] ?? DEFAULT_THEME;
 }
 
+const DEFENSIVE_WEAKNESSES: Record<PokemonTypeSlug, Partial<Record<PokemonTypeSlug, number>>> = {
+  normal: { fighting: 2, ghost: 0 },
+  fire: { water: 2, ground: 2, rock: 2, fire: 0.5, grass: 0.5, ice: 0.5, bug: 0.5, steel: 0.5, fairy: 0.5 },
+  water: { electric: 2, grass: 2, fire: 0.5, water: 0.5, ice: 0.5, steel: 0.5 },
+  electric: { ground: 2, electric: 0.5, flying: 0.5, steel: 0.5 },
+  grass: { fire: 2, ice: 2, poison: 2, flying: 2, bug: 2, water: 0.5, electric: 0.5, grass: 0.5, ground: 0.5 },
+  ice: { fire: 2, fighting: 2, rock: 2, steel: 2, ice: 0.5 },
+  fighting: { flying: 2, psychic: 2, fairy: 2, bug: 0.5, rock: 0.5, dark: 0.5 },
+  poison: { ground: 2, psychic: 2, grass: 0.5, fighting: 0.5, poison: 0.5, bug: 0.5, fairy: 0.5 },
+  ground: { water: 2, grass: 2, ice: 2, poison: 0.5, rock: 0.5, electric: 0 },
+  flying: { electric: 2, ice: 2, rock: 2, grass: 0.5, fighting: 0.5, bug: 0.5, ground: 0 },
+  psychic: { bug: 2, ghost: 2, dark: 2, fighting: 0.5, psychic: 0.5 },
+  bug: { fire: 2, flying: 2, rock: 2, grass: 0.5, fighting: 0.5, ground: 0.5 },
+  rock: { water: 2, grass: 2, fighting: 2, ground: 2, steel: 2, normal: 0.5, fire: 0.5, poison: 0.5, flying: 0.5 },
+  ghost: { ghost: 2, dark: 2, poison: 0.5, bug: 0.5, normal: 0, fighting: 0 },
+  dragon: { ice: 2, dragon: 2, fairy: 2, fire: 0.5, water: 0.5, electric: 0.5, grass: 0.5 },
+  dark: { fighting: 2, bug: 2, fairy: 2, ghost: 0.5, dark: 0.5, psychic: 0 },
+  steel: { fire: 2, fighting: 2, ground: 2, normal: 0.5, grass: 0.5, ice: 0.5, flying: 0.5, psychic: 0.5, bug: 0.5, rock: 0.5, dragon: 0.5, steel: 0.5, fairy: 0.5, poison: 0 },
+  fairy: { poison: 2, steel: 2, fighting: 0.5, bug: 0.5, dark: 0.5, dragon: 0 },
+};
+
+export interface TypeWeakness {
+  slug: PokemonTypeSlug;
+  multiplier: number;
+}
+
+export function getTypeWeaknesses(typeSlugs: readonly string[]): TypeWeakness[] {
+  const allTypes = Object.keys(DEFENSIVE_WEAKNESSES) as PokemonTypeSlug[];
+  const weaknesses: TypeWeakness[] = [];
+
+  for (const attacker of allTypes) {
+    let multiplier = 1;
+    for (const defender of typeSlugs) {
+      const chart = (DEFENSIVE_WEAKNESSES as Record<string, Partial<Record<PokemonTypeSlug, number>>>)[defender];
+      if (chart && chart[attacker] !== undefined) {
+        multiplier *= chart[attacker]!;
+      }
+    }
+    if (multiplier > 1) {
+      weaknesses.push({ slug: attacker, multiplier });
+    }
+  }
+
+  return weaknesses.sort((a, b) => b.multiplier - a.multiplier);
+}
+
 export function buildCatalogUrl(
   pathname: string,
   params: { search?: string; type?: string; page?: number },

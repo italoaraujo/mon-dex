@@ -84,8 +84,20 @@ export interface AppDictionary {
     heightLabel: string;
     weightLabel: string;
     abilitiesHeading: string;
+    primaryAbilityBadge: string;
     hiddenAbilityBadge: string;
     noAbilityDescription: string;
+    weaknessHeading: string;
+    listenCry: string;
+    pokedexShort: string;
+    baseExpLabel: string;
+    evolutionChainHeading: string;
+    tabs: {
+      overview: string;
+      stats: string;
+      evolution: string;
+      moves: string;
+    };
     statsHeading: string;
     statLabels: {
       hp: string;
