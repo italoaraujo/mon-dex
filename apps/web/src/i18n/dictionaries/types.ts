@@ -21,6 +21,20 @@ export interface AppDictionary {
     signUp: string;
     signOut: string;
     signedInAs: string;
+    trainerLabel: string;
+    trainerLevel: string;
+    notificationsLabel: string;
+    noNotifications: string;
+    comingSoonTitle: string;
+    comingSoonDescription: string;
+    closeModal: string;
+    bottomNav: {
+      home: string;
+      mondex: string;
+      scanner: string;
+      teams: string;
+      profile: string;
+    };
   };
   catalog: {
     heroTitle: string;
@@ -36,9 +50,30 @@ export interface AppDictionary {
     resetFilters: string;
     errorTitle: string;
     errorDescription: string;
+    retry: string;
     previousPage: string;
     nextPage: string;
     pageIndicator: string;
+    dexProgress: string;
+    scanButton: string;
+    voiceSearchLabel: string;
+    shinyFilter: string;
+    pokemonOfTheDay: string;
+    featuredBadge: string;
+    caughtBadge: string;
+    baseStatTotal: string;
+    evolutionLabel: string;
+    evolutionLevelValue: string;
+    browsePokemon: string;
+    viewAll: string;
+    statShort: {
+      hp: string;
+      atk: string;
+      def: string;
+      spAtk: string;
+      spDef: string;
+      spd: string;
+    };
   };
   detail: {
     backToCatalog: string;
@@ -49,8 +84,20 @@ export interface AppDictionary {
     heightLabel: string;
     weightLabel: string;
     abilitiesHeading: string;
+    primaryAbilityBadge: string;
     hiddenAbilityBadge: string;
     noAbilityDescription: string;
+    weaknessHeading: string;
+    listenCry: string;
+    pokedexShort: string;
+    baseExpLabel: string;
+    evolutionChainHeading: string;
+    tabs: {
+      overview: string;
+      stats: string;
+      evolution: string;
+      moves: string;
+    };
     statsHeading: string;
     statLabels: {
       hp: string;
@@ -97,6 +144,18 @@ export interface AppDictionary {
     signUpTitle: string;
     signInSubtitle: string;
     signUpSubtitle: string;
+    welcomeHeading: string;
+    cardTitle: string;
+    signUpCardTitle: string;
+    rememberMe: string;
+    forgotPassword: string;
+    orContinueWith: string;
+    socialTrainerClub: string;
+    socialGoogle: string;
+    socialApple: string;
+    legalNotice: string;
+    showPassword: string;
+    hidePassword: string;
     guestMergeHint: string;
     emailLabel: string;
     passwordLabel: string;

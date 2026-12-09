@@ -165,6 +165,15 @@ describe('Catalog Domain Models', () => {
         spriteDefault: 'https://img/25.png',
         spriteArtwork: 'https://img/art/25.png',
         types: [{ slug: 'electric', name: 'Elétrico' }],
+        stats: {
+          hp: 35,
+          attack: 55,
+          defense: 40,
+          specialAttack: 50,
+          specialDefense: 50,
+          speed: 90,
+          total: 320,
+        },
       });
 
       expect(pokemon.toDetailDto('pt-BR', null)).toMatchObject({
@@ -179,6 +188,45 @@ describe('Catalog Domain Models', () => {
             isHidden: false,
           },
         ],
+      });
+    });
+
+    it('includes base stats in summary DTO for catalog cards', () => {
+      const charizard = new CatalogPokemon({
+        id: 6,
+        slug: 'charizard',
+        heightDecimeters: 17,
+        weightHectograms: 905,
+        spriteDefault: 'https://img/6.png',
+        spriteArtwork: 'https://img/art/6.png',
+        stats: new PokemonBaseStats(78, 84, 78, 109, 85, 100),
+        translations: new LocalizedTextMap({
+          en: { name: 'Charizard' },
+        }),
+        types: [
+          {
+            slot: 1,
+            slug: 'fire',
+            translations: new LocalizedTextMap({ en: { name: 'Fire' } }),
+          },
+          {
+            slot: 2,
+            slug: 'flying',
+            translations: new LocalizedTextMap({ en: { name: 'Flying' } }),
+          },
+        ],
+        abilities: [],
+        evolutionChainId: 2,
+      });
+
+      expect(charizard.toSummaryDto('en').stats).toEqual({
+        hp: 78,
+        attack: 84,
+        defense: 78,
+        specialAttack: 109,
+        specialDefense: 85,
+        speed: 100,
+        total: 534,
       });
     });
   });

@@ -7,11 +7,11 @@ export type ThemeMode = 'light' | 'dark';
 
 export const THEME_STORAGE_KEY = 'mondex.theme.v1';
 
-export const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var s=window.localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;if(t==='dark'){r.classList.add('dark');}else{r.classList.remove('dark');}r.style.colorScheme=t;}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var s=window.localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:'dark';var r=document.documentElement;if(t==='dark'){r.classList.add('dark');}else{r.classList.remove('dark');}r.style.colorScheme=t;}catch(e){}})();`;
 
 export function resolveClientTheme(): ThemeMode {
   if (typeof window === 'undefined') {
-    return 'light';
+    return 'dark';
   }
 
   try {
@@ -23,18 +23,7 @@ export function resolveClientTheme(): ThemeMode {
     // Ignore storage access errors in restricted contexts.
   }
 
-  if (document.documentElement.classList.contains('dark')) {
-    return 'dark';
-  }
-
-  if (
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-  ) {
-    return 'dark';
-  }
-
-  return 'light';
+  return 'dark';
 }
 
 export function applyThemeToDocument(theme: ThemeMode): void {
@@ -58,7 +47,7 @@ export interface ThemeSwitcherProps {
 }
 
 export function ThemeSwitcher({ dictionary }: ThemeSwitcherProps) {
-  const [theme, setTheme] = useState<ThemeMode>('light');
+  const [theme, setTheme] = useState<ThemeMode>('dark');
 
   useEffect(() => {
     const resolved = resolveClientTheme();

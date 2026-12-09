@@ -151,6 +151,7 @@ export class CatalogPokemon {
         slug: typeSlot.slug,
         name: typeSlot.translations.resolve(locale).name,
       })),
+      stats: this.stats.toDto(),
     };
   }
 
