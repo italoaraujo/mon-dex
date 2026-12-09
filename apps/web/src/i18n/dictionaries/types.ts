@@ -144,6 +144,18 @@ export interface AppDictionary {
     signUpTitle: string;
     signInSubtitle: string;
     signUpSubtitle: string;
+    welcomeHeading: string;
+    cardTitle: string;
+    signUpCardTitle: string;
+    rememberMe: string;
+    forgotPassword: string;
+    orContinueWith: string;
+    socialTrainerClub: string;
+    socialGoogle: string;
+    socialApple: string;
+    legalNotice: string;
+    showPassword: string;
+    hidePassword: string;
     guestMergeHint: string;
     emailLabel: string;
     passwordLabel: string;
