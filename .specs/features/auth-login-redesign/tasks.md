@@ -74,9 +74,9 @@ T3
 **Depends on**: T1
 **Requirement**: AUTHUI-01
 **Done when**:
-- [ ] `Navbar` and `BottomNav` return `null` on `/auth/sign-in`
-- [ ] `navbar.spec.tsx` passes
-- [ ] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
+- [x] `Navbar` and `BottomNav` return `null` on `/auth/sign-in`
+- [x] `navbar.spec.tsx` passes
+- [x] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
 
 **Tests**: unit
 **Gate**: quick

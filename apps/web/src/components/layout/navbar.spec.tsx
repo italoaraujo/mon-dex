@@ -150,4 +150,16 @@ describe('Navbar & LanguageSwitcher', () => {
     );
     expect(container.querySelector('header')).toBeNull();
   });
+
+  it('hides Navbar and BottomNav on /auth/* routes', () => {
+    mockPathname = '/auth/sign-in';
+    const { container } = render(
+      <>
+        <Navbar locale="pt-BR" dictionary={ptBrDictionary} />
+        <BottomNav dictionary={ptBrDictionary} />
+      </>,
+    );
+    expect(container.querySelector('header')).toBeNull();
+    expect(container.querySelector('nav')).toBeNull();
+  });
 });

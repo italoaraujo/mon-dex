@@ -16,6 +16,10 @@ export function BottomNav({ dictionary }: BottomNavProps) {
   const team = useTeamContext();
   const [scannerOpen, setScannerOpen] = useState(false);
 
+  if (pathname.startsWith('/auth/')) {
+    return null;
+  }
+
   const isHomeOrDex = pathname === '/' || pathname.startsWith('/pokemon');
   const isTeams = pathname.startsWith('/team');
   const isProfile = pathname.startsWith('/auth');

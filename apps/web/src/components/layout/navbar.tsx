@@ -38,7 +38,7 @@ export function Navbar({
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
-  if (pathname.startsWith('/pokemon/')) {
+  if (pathname.startsWith('/pokemon/') || pathname.startsWith('/auth/')) {
     return null;
   }
 
