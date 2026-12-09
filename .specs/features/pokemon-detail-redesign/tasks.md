@@ -98,9 +98,9 @@ T3 -> T4 -> T5
 **Depends on**: T2
 **Requirement**: DET-02
 **Done when**:
-- [ ] `StatsBars` renders 6 `role="progressbar"` bars with rainbow gradients and `Total: {total}`
-- [ ] `pokemon-detail-view.spec.tsx` passes
-- [ ] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
+- [x] `StatsBars` renders 6 `role="progressbar"` bars with rainbow gradients and `Total: {total}`
+- [x] `pokemon-detail-view.spec.tsx` passes
+- [x] Quick gate passes: `npx jest --config apps/web/jest.config.ts --verbose`
 
 **Tests**: unit
 **Gate**: quick

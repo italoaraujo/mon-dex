@@ -1,6 +1,5 @@
 import type { PokemonBaseStatsDto } from '@mon-dex/shared';
 import type { AppDictionary } from '../../../i18n/dictionaries/types';
-import { getTypeTheme } from '../type-theme';
 
 export interface StatsBarsProps {
   stats: PokemonBaseStatsDto;
@@ -8,55 +7,68 @@ export interface StatsBarsProps {
   dictionary: AppDictionary;
 }
 
-const MAX_BASE_STAT = 255;
+const MAX_BASE_STAT = 160;
 
 export function StatsBars({
   stats,
-  primaryTypeSlug,
   dictionary,
 }: StatsBarsProps) {
-  const theme = getTypeTheme(primaryTypeSlug);
-  const rows: Array<{ key: string; label: string; value: number }> = [
-    { key: 'hp', label: dictionary.detail.statLabels.hp, value: stats.hp },
+  const rows: Array<{
+    key: string;
+    label: string;
+    value: number;
+    gradient: string;
+  }> = [
+    {
+      key: 'hp',
+      label: dictionary.catalog.statShort.hp,
+      value: stats.hp,
+      gradient: 'from-rose-500 to-amber-400',
+    },
     {
       key: 'attack',
-      label: dictionary.detail.statLabels.attack,
+      label: dictionary.catalog.statShort.atk,
       value: stats.attack,
+      gradient: 'from-orange-500 to-amber-400',
     },
     {
       key: 'defense',
-      label: dictionary.detail.statLabels.defense,
+      label: dictionary.catalog.statShort.def,
       value: stats.defense,
+      gradient: 'from-amber-400 to-emerald-400',
     },
     {
       key: 'specialAttack',
-      label: dictionary.detail.statLabels.specialAttack,
+      label: dictionary.catalog.statShort.spAtk,
       value: stats.specialAttack,
+      gradient: 'from-emerald-400 to-cyan-400',
     },
     {
       key: 'specialDefense',
-      label: dictionary.detail.statLabels.specialDefense,
+      label: dictionary.catalog.statShort.spDef,
       value: stats.specialDefense,
+      gradient: 'from-sky-400 to-violet-500',
     },
     {
       key: 'speed',
-      label: dictionary.detail.statLabels.speed,
+      label: dictionary.catalog.statShort.spd,
       value: stats.speed,
+      gradient: 'from-orange-400 to-yellow-300',
     },
   ];
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+    <section className="rounded-2xl border border-slate-700/80 bg-[#121826] p-4 shadow-md">
+      <div className="mb-3.5 flex items-center justify-between">
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
           {dictionary.detail.statsHeading}
         </h2>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+        <span className="text-xs font-semibold text-slate-300">
           {dictionary.detail.statLabels.total}: {stats.total}
         </span>
       </div>
 
-      <dl className="space-y-3">
+      <dl className="space-y-2.5">
         {rows.map((row) => {
           const widthPercent = Math.min(
             100,
@@ -65,25 +77,25 @@ export function StatsBars({
           return (
             <div
               key={row.key}
-              className="grid grid-cols-[110px_44px_1fr] items-center gap-3 text-sm"
+              className="grid grid-cols-[64px_1fr_34px] items-center gap-2.5 text-xs"
             >
-              <dt className="font-semibold text-slate-700 dark:text-slate-300">
+              <dt className="font-semibold uppercase tracking-wide text-slate-400">
                 {row.label}
               </dt>
-              <dd className="text-right font-mono font-bold text-slate-900 dark:text-slate-100">
-                {row.value}
-              </dd>
-              <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="h-2 overflow-hidden rounded-full bg-slate-800/90">
                 <div
                   role="progressbar"
                   aria-label={row.label}
                   aria-valuenow={row.value}
                   aria-valuemin={0}
-                  aria-valuemax={MAX_BASE_STAT}
+                  aria-valuemax={255}
+                  className={`h-full rounded-full bg-gradient-to-r transition-all ${row.gradient}`}
                   style={{ width: `${widthPercent}%` }}
-                  className={`h-full rounded-full transition-all ${theme.statBar}`}
                 />
               </div>
+              <dd className="text-right font-mono font-bold text-white">
+                {row.value}
+              </dd>
             </div>
           );
         })}
